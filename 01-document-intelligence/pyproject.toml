@@ -1,0 +1,72 @@
+[project]
+name = "contract-extraction"
+version = "1.0.0"
+description = "Contract field extraction on CUAD, evaluated against lawyer labels. Hexagonal architecture."
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "httpx>=0.27",
+    "pydantic>=2.8",
+    "uvicorn>=0.30",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.24",
+    "import-linter>=2.1",
+    "ruff>=0.6",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/contract_extraction"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+# Hexagonal rules, checked by `lint-imports` and by tests/test_architecture.py.
+[tool.importlinter]
+root_package = "contract_extraction"
+include_external_packages = true
+
+[[tool.importlinter.contracts]]
+name = "Layers: adapters -> application -> domain"
+type = "layers"
+layers = [
+    "contract_extraction.adapters",
+    "contract_extraction.application",
+    "contract_extraction.domain",
+]
+
+[[tool.importlinter.contracts]]
+name = "Inbound and outbound adapters never import each other"
+type = "independence"
+modules = [
+    "contract_extraction.adapters.inbound",
+    "contract_extraction.adapters.outbound",
+]
+
+[[tool.importlinter.contracts]]
+name = "Only the entry points know the composition root"
+type = "forbidden"
+source_modules = [
+    "contract_extraction.domain",
+    "contract_extraction.application",
+    "contract_extraction.adapters",
+]
+forbidden_modules = ["contract_extraction.bootstrap", "contract_extraction.asgi"]
+
+[[tool.importlinter.contracts]]
+name = "Domain and application are pure Python"
+type = "forbidden"
+source_modules = ["contract_extraction.domain", "contract_extraction.application"]
+forbidden_modules = ["fastapi", "httpx", "pydantic"]

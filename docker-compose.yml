@@ -1,0 +1,20 @@
+# Local stack: the website (as GitHub Pages would serve it) plus each project's API.
+#   docker compose up --build
+#   web:  http://localhost:8000/portfolio/
+#   api:  http://localhost:8765/api/status
+services:
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "8000:80"
+    volumes:
+      - ${SITE_DIR:-../sreklaoui.github.io}:/usr/share/nginx/html:ro
+
+  api-01:
+    build: ./01-document-intelligence
+    env_file: .env
+    environment:
+      ALLOWED_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
+      PUBLIC_URL: http://localhost:8000/portfolio/document-intelligence/
+    ports:
+      - "8765:8765"

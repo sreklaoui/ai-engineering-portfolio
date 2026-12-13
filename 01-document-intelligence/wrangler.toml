@@ -1,0 +1,22 @@
+# Cloudflare Python Worker for the live part of project 01.
+# Deploy:   uv tool install workers-py && pywrangler deploy
+# Live on:  npx wrangler secret put OPENROUTER_API_KEY
+# Live off: npx wrangler secret delete OPENROUTER_API_KEY
+name = "contract-extraction"
+main = "src/worker_entry.py"
+compatibility_date = "2025-11-01"
+compatibility_flags = ["python_workers"]
+
+# The gold set ships inside the bundle; the API reads it from disk at first request.
+[[rules]]
+type = "Data"
+globs = ["**/*.json"]
+fallthrough = true
+
+[[routes]]
+pattern = "contracts.rkhc.dev"
+custom_domain = true
+
+[vars]
+PUBLIC_URL = "https://sreklaoui.github.io/portfolio/document-intelligence/"
+MAX_LIVE_CONTRACTS = "3"
