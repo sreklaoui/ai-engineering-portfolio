@@ -18,5 +18,5 @@ pattern = "contracts.rkhc.dev"
 custom_domain = true
 
 [vars]
-PUBLIC_URL = "https://sreklaoui.github.io/portfolio/document-intelligence/"
+PUBLIC_URL = "https://sreklaoui.github.io/ai-engineering-portfolio/01-document-intelligence/"
 MAX_LIVE_CONTRACTS = "3"

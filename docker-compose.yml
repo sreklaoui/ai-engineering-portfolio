@@ -1,6 +1,8 @@
-# Local stack: the website (as GitHub Pages would serve it) plus each project's API.
+# Local stack: the main website and this repo's project pages, laid out as GitHub Pages serves
+# them, plus each project's API.
 #   docker compose up --build
 #   web:  http://localhost:8000/portfolio/
+#   page: http://localhost:8000/ai-engineering-portfolio/01-document-intelligence/
 #   api:  http://localhost:8765/api/status
 services:
   web:
@@ -9,14 +11,15 @@ services:
       - "8000:80"
     volumes:
       - ${SITE_DIR:-../sreklaoui.github.io}:/usr/share/nginx/html:ro
-      # Project pages are developed next to their code and copied to the site repo when ready.
-      - ./01-document-intelligence/site:/usr/share/nginx/html/portfolio/document-intelligence:ro
+      - ./nginx/local.conf:/etc/nginx/conf.d/default.conf:ro
+      # Served straight from the working copy, so an edit shows on reload.
+      - ./01-document-intelligence/site:/usr/share/nginx/projects/01-document-intelligence:ro
 
   api-01:
     build: ./01-document-intelligence
     env_file: .env
     environment:
       ALLOWED_ORIGINS: http://localhost:8000,http://127.0.0.1:8000
-      PUBLIC_URL: http://localhost:8000/portfolio/document-intelligence/
+      PUBLIC_URL: http://localhost:8000/ai-engineering-portfolio/01-document-intelligence/
     ports:
       - "8765:8765"

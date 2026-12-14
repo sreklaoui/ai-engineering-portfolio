@@ -13,7 +13,7 @@ WEB_PORT ?= 8000
 API_PORT ?= 8765
 MODEL    ?= openai/gpt-oss-120b
 
-.PHONY: help env page-data page-publish up down restart logs ps status open dev api web test lint eval eval-llm clean
+.PHONY: help env page-data pages up down restart logs ps status open dev api web test lint eval eval-llm clean
 
 help: ## List the targets
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -23,25 +23,19 @@ env: ## Create .env from .env.example (keeps an existing one)
 	@test -f .env || { cp .env.example .env && echo "Created .env — set OPENROUTER_API_KEY for live runs"; }
 	@test -d $(SITE_DIR) || echo "Warning: website repo not found at $(SITE_DIR) (set SITE_DIR)"
 
-# ---- Project 01's page (lives in $(P01)/site until it is published) ------
+# ---- Project pages (published by .github/workflows/pages.yml on push to main) ----
 
-PAGE_DIR := $(P01)/site
-SITE_PAGE := $(SITE_DIR)/portfolio/document-intelligence
-
-page-data: ## Copy runs and the gold set into the page's data/ folder
+page-data: ## Refresh the page's local data/ from results/
 	cd $(P01) && python3 scripts/export_site_data.py site/data
 
-page-publish: page-data ## Copy the page into the website repo (then commit it there)
-	mkdir -p $(SITE_PAGE) && cp -r $(PAGE_DIR)/. $(SITE_PAGE)/
-	rm -f $(SITE_PAGE)/data/gold_set.json  # the page only reads meta.json and the runs
-	@echo "Copied to $(SITE_PAGE) — review and commit in the website repo"
+pages: ## Build exactly what GitHub Pages will publish, into _site/
+	sh scripts/build_pages.sh _site
 
 # ---- Docker: the whole stack ----------------------------------------------
 
 up: env page-data ## Build and start web + API in the background
-	@mkdir -p $(SITE_PAGE)  # mount point for the page; empty, so git ignores it
 	$(COMPOSE) up --build -d
-	@echo "page: http://localhost:$(WEB_PORT)/portfolio/document-intelligence/"
+	@echo "page: http://localhost:$(WEB_PORT)/ai-engineering-portfolio/01-document-intelligence/"
 	@echo "api: http://localhost:$(API_PORT)/api/status"
 
 down: ## Stop the stack
@@ -59,7 +53,7 @@ status: ## Ask the local API if it is alive
 	@curl -fsS http://localhost:$(API_PORT)/api/status && echo || echo "API not answering on :$(API_PORT)"
 
 open: ## Open the demo page in the browser
-	@url=http://localhost:$(WEB_PORT)/portfolio/document-intelligence/; \
+	@url=http://localhost:$(WEB_PORT)/ai-engineering-portfolio/01-document-intelligence/; \
 		(command -v wslview >/dev/null && wslview $$url) || xdg-open $$url 2>/dev/null || echo $$url
 
 # ---- Without Docker (uv + python3) ----------------------------------------
@@ -73,7 +67,7 @@ dev: env ## Run web + API locally without Docker (Ctrl+C stops both)
 api: ## Run API 01 with reload (port API_PORT, default 8765)
 	cd $(P01) && set -a && { [ -f ../.env ] && . ../.env; true; } && set +a && \
 		ALLOWED_ORIGINS=http://localhost:$(WEB_PORT),http://127.0.0.1:$(WEB_PORT) \
-		PUBLIC_URL=http://localhost:$(WEB_PORT)/portfolio/document-intelligence/ \
+		PUBLIC_URL=http://localhost:$(WEB_PORT)/ai-engineering-portfolio/01-document-intelligence/ \
 		uv run uvicorn contract_extraction.asgi:app --reload --port $(API_PORT)
 
 web: ## Serve the website repo (port WEB_PORT, default 8000)

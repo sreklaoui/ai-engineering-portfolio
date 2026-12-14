@@ -1,0 +1,49 @@
+# Publishes each project's page to GitHub Pages, under the same domain as the main site:
+#   https://sreklaoui.github.io/ai-engineering-portfolio/01-document-intelligence/
+# The page's data is generated here from results/, so a new eval run only needs a commit.
+# One-time setup: Settings → Pages → Build and deployment → Source: GitHub Actions.
+name: Publish project pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "01-document-intelligence/site/**"
+      - "01-document-intelligence/results/**"
+      - "01-document-intelligence/scripts/export_site_data.py"
+      - "01-document-intelligence/src/contract_extraction/domain/fields.py"
+      - "scripts/build_pages.sh"
+      - ".github/workflows/pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: sh scripts/build_pages.sh _site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -138,3 +138,19 @@ One entry per decision, written when it was taken. Each says what was rejected a
 - **Cost:** no live demo from the page. The API, its live mode and the access code (D-007, D-009)
   stay for local use and the CLI.
 - **Revisit if:** the Worker stays unused for the next projects; then remove it.
+
+## D-011 — The page is published from this repo, not copied into the website
+
+- **Date:** 2026-12-14
+- **Context:** the page lived here and was copied into the website repo to publish it. Two copies
+  of the same HTML and data, kept in step by hand, drift; and this repo is public while the website
+  repo is not the place for project code.
+- **Options:** copy into the website repo; have the website fetch the page or data at runtime;
+  publish from this repo with GitHub Pages, which serves a user's project repos under the same
+  domain as their site.
+- **Decision:** GitHub Pages from this repo, built by `.github/workflows/pages.yml`, at
+  `sreklaoui.github.io/ai-engineering-portfolio/01-document-intelligence/`. The data is generated
+  from `results/` at publish time, so a new run is published by committing its report. The page
+  links the website's stylesheet and nav by absolute path, which works because it is the same
+  domain. The website keeps only the portfolio index, one card per project.
+- **Cost:** the page depends on the website's `/blog/blog.css`; a change there restyles it.

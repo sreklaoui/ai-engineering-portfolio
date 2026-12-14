@@ -3,7 +3,7 @@
 Messy commercial contracts in, validated fields out, each one backed by a quote that is checked
 against the text and scored against lawyer labels.
 
-- **Demo:** https://sreklaoui.github.io/portfolio/document-intelligence/
+- **Page:** https://sreklaoui.github.io/ai-engineering-portfolio/01-document-intelligence/
 - **Live API:** https://contracts.rkhc.dev/api/status (live only while a key is set)
 - **Decisions:** [DECISIONS.md](DECISIONS.md) · **Evals:** [EVALS.md](EVALS.md)
 
@@ -55,10 +55,17 @@ From the monorepo root, with the website repo checked out next to it:
 ```bash
 cp .env.example .env        # put OPENROUTER_API_KEY in .env to enable live model runs
 docker compose up --build
-# http://localhost:8000/portfolio/document-intelligence/   (uses the API on :8765)
+# http://localhost:8000/ai-engineering-portfolio/01-document-intelligence/
 ```
 
 The CLI also reads `.env` from the monorepo root.
+
+## The page
+
+`site/index.html` is the project's page. Locally it is served from the working copy, so an edit
+shows on reload. On every push to `main` that touches the page or `results/`,
+`.github/workflows/pages.yml` regenerates its data from `results/` and publishes it to GitHub
+Pages. To publish a new eval run, commit its report in `results/` and push.
 
 ## Deploy (Cloudflare Python Worker)
 

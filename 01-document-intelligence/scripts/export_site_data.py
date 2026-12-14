@@ -1,7 +1,7 @@
-"""Copy what the website needs into the site repo: run reports and the gold set.
+"""Generate the page's data from results/: the run reports, a summary of the gold set and the gold set.
 
-Usage:
-    python scripts/export_site_data.py ../../sreklaoui.github.io/portfolio/document-intelligence/data
+Usage (the page reads only meta.json and runs/; scripts/build_pages.sh drops gold_set.json):
+    python scripts/export_site_data.py site/data
 """
 
 from __future__ import annotations
