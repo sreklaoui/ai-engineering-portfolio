@@ -110,13 +110,30 @@ def test_api_is_offline_without_key():
     assert r.status_code == 503
 
 
-def test_api_guards_live_runs():
+def test_api_stays_offline_with_a_key_but_no_access_code():
+    """Fail closed: the page is public, so a key alone would let any visitor spend it."""
     client = _client({"OPENROUTER_API_KEY": "k", "LIVE_MODELS": "a/b"})
+    assert client.get("/api/status").json()["live"] is False
+    cid = client.get("/api/gold-set").json()["contracts"][0]["id"]
+    r = client.post("/api/evaluations", json={"model": "a/b", "contract_ids": [cid]},
+                    headers={"X-Access-Code": ""})
+    assert r.status_code == 503
+
+
+def test_api_guards_live_runs():
+    """Model runs spend the key, so they need the access code; the baseline is free and stays open."""
+    code = {"X-Access-Code": "s3cret"}
+    client = _client({"OPENROUTER_API_KEY": "k", "LIVE_ACCESS_CODE": "s3cret", "LIVE_MODELS": "a/b"})
     assert client.get("/api/status").json() == {
         "live": True, "models": ["a/b"], "max_contracts": 3, "gold_set_version": "cuad-test-40-v1"
     }
     ids = [c["id"] for c in client.get("/api/gold-set").json()["contracts"][:4]]
-    assert client.post("/api/evaluations", json={"model": "x/y", "contract_ids": ids[:1]}).status_code == 400
-    assert client.post("/api/evaluations", json={"model": "a/b", "contract_ids": ids}).status_code == 400
+    assert client.post("/api/evaluations", json={"model": "a/b", "contract_ids": ids[:1]}).status_code == 401
+    assert client.post("/api/evaluations", json={"model": "a/b", "contract_ids": ids[:1]},
+                       headers={"X-Access-Code": "guess"}).status_code == 401
+    assert client.post("/api/evaluations", json={"model": "x/y", "contract_ids": ids[:1]},
+                       headers=code).status_code == 400
+    assert client.post("/api/evaluations", json={"model": "a/b", "contract_ids": ids},
+                       headers=code).status_code == 400
     r = client.post("/api/evaluations", json={"extractor": "keyword-baseline", "contract_ids": ids[:2]})
     assert r.status_code == 200 and r.json()["mode"] == "live" and len(r.json()["documents"]) == 2

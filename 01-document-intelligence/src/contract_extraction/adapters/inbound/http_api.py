@@ -1,15 +1,17 @@
 """HTTP inbound adapter (FastAPI). Runs under uvicorn locally and inside a Cloudflare Python Worker.
 
 Offline vs live: the website always shows the precomputed reports it ships with. This API adds
-the live part, and only when the server holds an OpenRouter key. ``GET /api/status`` is how the
-page finds out which mode it is in.
+the live part. The keyword baseline runs for anyone, since it costs nothing. Model runs spend the
+OpenRouter key, so they need both the key and an access code on the server, and the caller must
+send that code in ``X-Access-Code``. ``GET /api/status`` is how the page finds out which mode it is in.
 """
 
 from __future__ import annotations
 
+import hmac
 from collections.abc import Callable
 
-from fastapi import FastAPI, HTTPException, Request
+from fastapi import FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -31,7 +33,7 @@ def create_app(services_for: Callable[[Request], Services], allowed_origins: lis
         CORSMiddleware,
         allow_origins=allowed_origins,
         allow_methods=["GET", "POST"],
-        allow_headers=["content-type"],
+        allow_headers=["content-type", "x-access-code"],
     )
 
     @app.get("/api/status")
@@ -56,7 +58,9 @@ def create_app(services_for: Callable[[Request], Services], allowed_origins: lis
             raise HTTPException(404, "unknown contract") from None
 
     @app.post("/api/evaluations")
-    async def run_live(body: LiveRunRequest, request: Request) -> dict:
+    async def run_live(
+        body: LiveRunRequest, request: Request, x_access_code: str | None = Header(None)
+    ) -> dict:
         s = services_for(request)
         if len(body.contract_ids) > s.settings.max_live_contracts:
             raise HTTPException(400, f"at most {s.settings.max_live_contracts} contracts per live run")
@@ -65,6 +69,10 @@ def create_app(services_for: Callable[[Request], Services], allowed_origins: lis
         if body.extractor == "keyword-baseline":
             extractor = s.baseline()
         else:
+            if not s.settings.live:
+                raise HTTPException(503, "live mode is off")
+            if not hmac.compare_digest((x_access_code or "").encode(), s.settings.live_access_code.encode()):
+                raise HTTPException(401, "wrong access code")
             if body.model not in s.settings.live_models:
                 raise HTTPException(400, "model not allowed")
             try:

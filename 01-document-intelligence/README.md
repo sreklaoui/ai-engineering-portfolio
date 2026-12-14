@@ -26,11 +26,21 @@ against the text and scored against lawyer labels.
 
 ## Run it
 
+From the monorepo root, with only Docker installed:
+
+```bash
+make eval                                         # keyword baseline over the 40 contracts
+make eval-llm                                     # gpt-oss-120b over the 40 (MODEL=... for another)
+```
+
+Each run writes a report to `results/` and refreshes the page's data, where the AI tab compares
+it with the baseline. With uv installed, the same from this folder:
+
 ```bash
 uv sync
 uv run pytest                                     # 14 tests, incl. architecture
 uv run python -m contract_extraction              # keyword baseline over the gold set
-OPENROUTER_API_KEY=... uv run python -m contract_extraction --extractor llm --model google/gemini-2.5-flash
+OPENROUTER_API_KEY=... uv run python -m contract_extraction --extractor llm --model openai/gpt-oss-120b
 uv run uvicorn contract_extraction.asgi:app --port 8765   # local API
 ```
 
@@ -55,8 +65,16 @@ The CLI also reads `.env` from the monorepo root.
 ```bash
 uv tool install workers-py
 pywrangler deploy                                  # serves contracts.rkhc.dev
-npx wrangler secret put OPENROUTER_API_KEY         # live on, before a demo
-npx wrangler secret delete OPENROUTER_API_KEY      # live off
+npx wrangler secret put OPENROUTER_API_KEY         # the key model runs spend
+npx wrangler secret put LIVE_ACCESS_CODE           # the code you type on the page to run a model
+npx wrangler secret delete OPENROUTER_API_KEY      # AI fully off
+```
+
+The keyword baseline runs live for anyone. Model runs need both secrets, and the caller must send
+the code (the page asks for it once and remembers it). Set a credit limit on the OpenRouter key
+as the last line of defence.
+
+```bash
 ```
 
 ## Data

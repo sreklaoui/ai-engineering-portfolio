@@ -29,7 +29,10 @@ from .application.use_cases import (
 
 GOLD_SET_PATH = Path(__file__).parent / "resources" / "gold_set_v1.json"
 
+# Open-weight gpt-oss first: the main model under test. The others stay for comparison.
 DEFAULT_LIVE_MODELS = (
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
     "google/gemini-2.5-flash",
     "openai/gpt-4.1-mini",
     "anthropic/claude-haiku-4.5",
@@ -55,6 +58,7 @@ def _env(env: Any, key: str, default: str | None = None) -> str | None:
 @dataclass(frozen=True)
 class Settings:
     openrouter_api_key: str | None
+    live_access_code: str | None
     live_models: tuple[str, ...]
     max_live_contracts: int
     allowed_origins: tuple[str, ...]
@@ -66,6 +70,7 @@ class Settings:
         origins = _env(env, "ALLOWED_ORIGINS")
         return cls(
             openrouter_api_key=_env(env, "OPENROUTER_API_KEY"),
+            live_access_code=_env(env, "LIVE_ACCESS_CODE"),
             live_models=tuple(m.strip() for m in models.split(",")) if models else DEFAULT_LIVE_MODELS,
             max_live_contracts=int(_env(env, "MAX_LIVE_CONTRACTS", "3") or 3),
             allowed_origins=(
@@ -76,7 +81,8 @@ class Settings:
 
     @property
     def live(self) -> bool:
-        return bool(self.openrouter_api_key)
+        # Fail closed: a key without an access code would let any visitor spend it.
+        return bool(self.openrouter_api_key and self.live_access_code)
 
 
 @lru_cache(maxsize=1)
@@ -100,7 +106,9 @@ class Container:
         if not self.settings.openrouter_api_key:
             raise LiveModeDisabled("OPENROUTER_API_KEY is not set")
         return OpenRouterExtractor(
-            api_key=self.settings.openrouter_api_key, model=model, referer=self.settings.public_url
+            api_key=self.settings.openrouter_api_key,
+            model=model,
+            referer=self.settings.public_url,
         )
 
 

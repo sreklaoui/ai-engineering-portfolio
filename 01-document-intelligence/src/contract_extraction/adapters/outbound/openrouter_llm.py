@@ -130,6 +130,10 @@ class OpenRouterExtractor:
                 "json_schema": {"name": "extraction", "strict": True, "schema": schema},
             },
             "usage": {"include": True},
+            # Only route to providers that honour response_format. Open-weight models such as
+            # gpt-oss are served by many providers and not all of them enforce the schema; a
+            # silent fallback would show up as schema failures that are the host's, not the model's.
+            "provider": {"require_parameters": True},
         }
         resp = await client.post(OPENROUTER_URL, headers=headers, json=body, timeout=self._timeout)
         resp.raise_for_status()
