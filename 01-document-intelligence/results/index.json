@@ -17,5 +17,24 @@
   },
   "cost_per_document_usd": 0.0,
   "latency_p95_s": 0.012
+ },
+ {
+  "run_id": "2026-12-14-llm-1413f6fe",
+  "created_at": "2026-12-14T12:16:23+00:00",
+  "extractor": "llm",
+  "model": "openai/gpt-oss-120b",
+  "mode": "batch",
+  "documents": 40,
+  "overall": {
+   "tp": 154,
+   "fp": 52,
+   "fn": 68,
+   "tn": 164,
+   "precision": 0.7476,
+   "recall": 0.6937,
+   "f1": 0.7196
+  },
+  "cost_per_document_usd": 0.000911,
+  "latency_p95_s": 26.159
  }
 ]

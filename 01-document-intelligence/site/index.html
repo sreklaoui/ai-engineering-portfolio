@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading contracts with AI | Said Reklaoui</title>
+    <meta name="description" content="A program that reads commercial contracts, answers the questions a lawyer always asks, and shows exactly where it read each answer.">
+    <meta name="theme-color" content="#101a2e">
+    <meta name="robots" content="noindex">
+    <link rel="icon" href="../../favicon.ico" type="image/x-icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../blog/blog.css">
+    <style>
+        table { width: 100%; border-collapse: collapse; font-size: .9rem; margin: 1rem 0 2rem; }
+        th, td { text-align: left; padding: .45rem .5rem; border-bottom: 1px solid rgba(127,127,127,.25); vertical-align: top; }
+        td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+        .muted { opacity: .7; }
+        .crumb { font-size: .9rem; margin-bottom: .5rem; }
+        .small { font-size: .85rem; }
+
+        .tabs { display: flex; gap: .25rem; flex-wrap: wrap; border-bottom: 1px solid rgba(127,127,127,.35); margin: 1.5rem 0; }
+        .tabs button { font: inherit; background: none; border: none; border-bottom: 2px solid transparent;
+            padding: .6rem .9rem; cursor: pointer; color: inherit; opacity: .7; margin-bottom: -1px; }
+        .tabs button[aria-selected="true"] { opacity: 1; font-weight: 600; border-bottom-color: currentColor; }
+        .tabs button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+
+        blockquote.contract, .quote { font-family: ui-monospace, monospace; font-size: .8rem; line-height: 1.5; }
+        blockquote.contract { border-left: 3px solid rgba(127,127,127,.5); padding: .5rem 1rem; margin: 1rem 0; }
+        mark { padding: 0 .15em; }
+        pre.prompt { white-space: pre-wrap; font-size: .8rem; border: 1px solid rgba(127,127,127,.35);
+            border-radius: 6px; padding: .75rem; }
+        details { margin: 1rem 0 2rem; }
+        summary { cursor: pointer; font-weight: 600; }
+
+        .stat-row { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1rem 0 1.5rem; }
+        .stat b { display: block; font-size: 1.6rem; }
+        .stat span { font-size: .85rem; opacity: .75; }
+        .ok { color: #15803d; } .bad { color: #b91c1c; }
+        figure.diagram { margin: 1rem 0; color: var(--ink); }
+        figure.diagram svg { width: 100%; height: auto; display: block; }
+        .grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 1rem 0 .5rem; }
+        .grid4 .cell { border-radius: 8px; padding: .8rem 1rem; }
+        .grid4 b { display: block; font-size: 1.6rem; color: var(--ink); }
+        .grid4 span { font-size: .88rem; }
+        .ok-bg { background: rgba(21,128,61,.09); } .bad-bg { background: var(--accent-soft); }
+        .formula { font-family: ui-monospace, monospace; font-size: .95rem; background: var(--surface-alt);
+            border-radius: 6px; padding: .6rem .9rem; }
+        .vs { display: flex; align-items: center; gap: 1.5rem; margin: 1rem 0; }
+        .vs > div:not(.vs-mid) { flex: 1; border: 1px solid var(--line-strong); border-radius: 10px; padding: .8rem 1rem; text-align: center; }
+        .vs b { display: block; font-size: 2rem; color: var(--ink); }
+        .vs span { font-size: .85rem; opacity: .75; }
+        .vs > div.win { border: 2px solid var(--accent); background: var(--accent-soft); }
+        .vs-mid { font-weight: 700; opacity: .6; }
+        .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+        .cards > div { border: 1px solid rgba(127,127,127,.3); border-radius: 8px; padding: .8rem 1rem; }
+        .cards h3 { margin: 0 0 .3rem; font-size: 1rem; }
+        .cards p { margin: 0; font-size: .9rem; }
+    </style>
+</head>
+<body>
+    <nav class="site-nav" aria-label="Main">
+        <div class="wrap nav-inner">
+            <a href="../../" class="nav-brand">Said Reklaoui</a>
+            <ul class="nav-links">
+                <li><a href="../../">Home</a></li>
+                <li><a href="../" class="active">Portfolio</a></li>
+                <li><a href="../../blog/">Writing</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="wrap narrow">
+        <p class="crumb muted"><a href="../">← All projects</a></p>
+        <header class="page-head">
+            <span class="eyebrow">Project 01</span>
+            <h1>Reading contracts with AI</h1>
+            <p>A program that reads a commercial contract, answers the ten questions a lawyer always asks,
+                and points at the exact sentence where it found each answer.</p>
+        </header>
+
+        <div class="tabs" role="tablist" aria-label="Sections">
+            <button role="tab" id="tab-problem" aria-controls="problem">1 · The problem</button>
+            <button role="tab" id="tab-evals" aria-controls="evals">2 · How we grade it</button>
+            <button role="tab" id="tab-baseline" aria-controls="baseline">3 · Simple solution</button>
+            <button role="tab" id="tab-llm" aria-controls="llm">4 · AI solution</button>
+        </div>
+
+        <!-- ============ 1 · The problem ============ -->
+        <section role="tabpanel" id="problem" aria-labelledby="tab-problem">
+            <h2>The big picture</h2>
+            <p>Every company has private documents in whatever state they happen to be: long, scanned,
+                badly converted, each written differently. The job of an AI engineer is to build the program in the
+                middle: one that reads them as they are and gives back clean, structured answers that a person or
+                another system can use, and that can be checked.</p>
+            <figure class="diagram" role="img" aria-label="Messy documents go into an AI program and come out as clean, checked answers. Every answer is graded against what lawyers marked.">
+                <svg viewBox="0 -44 760 272" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+                    <defs>
+                        <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+                            <path d="M0,0 L10,5 L0,10 z" fill="currentColor" stroke="none"/>
+                        </marker>
+                    </defs>
+
+                    <!-- Messy documents: a tilted pile, scribbled lines, a stain, a question mark -->
+                    <g stroke-width="2">
+                        <rect x="38" y="38" width="96" height="124" rx="4" transform="rotate(-11 86 100)" fill="var(--surface-alt)" stroke-opacity=".45"/>
+                        <rect x="58" y="32" width="96" height="124" rx="4" transform="rotate(7 106 94)" fill="var(--surface-alt)" stroke-opacity=".6"/>
+                        <rect x="48" y="40" width="96" height="124" rx="4" fill="var(--surface)"/>
+                        <path d="M62 62 h48 M62 76 q14 -6 30 0 t36 0 M62 90 h22 M90 90 h38 M62 104 q10 5 22 0 t28 2 M62 118 h56 M62 132 h20 M88 132 h12" stroke-opacity=".55"/>
+                        <circle cx="122" cy="142" r="11" fill="var(--accent-soft)" stroke="none"/>
+                    </g>
+                    <text x="160" y="58" font-size="34" font-weight="700" fill="var(--accent)" stroke="none">?</text>
+
+                    <!-- AI program: a chip -->
+                    <g stroke-width="2.5" stroke="var(--accent)">
+                        <rect x="315" y="45" width="130" height="110" rx="14" fill="var(--accent-soft)"/>
+                        <path d="M340 45 v-14 M365 45 v-14 M395 45 v-14 M420 45 v-14 M340 155 v14 M365 155 v14 M395 155 v14 M420 155 v14 M315 75 h-14 M315 100 h-14 M315 125 h-14 M445 75 h14 M445 100 h14 M445 125 h14"/>
+                    </g>
+                    <text x="380" y="110" text-anchor="middle" font-size="30" font-weight="700" fill="var(--accent)" stroke="none">AI</text>
+
+                    <!-- Clean answers: a card with rows, each with a tick and a highlighted quote -->
+                    <g stroke-width="2">
+                        <rect x="590" y="40" width="140" height="124" rx="8" fill="var(--surface)"/>
+                        <g stroke="#15803d" stroke-width="2.5">
+                            <path d="M604 66 l5 5 l9 -10 M604 96 l5 5 l9 -10 M604 126 l5 5 l9 -10"/>
+                        </g>
+                        <rect x="628" y="60" width="86" height="12" rx="3" fill="var(--accent-soft)" stroke="none"/>
+                        <rect x="628" y="90" width="64" height="12" rx="3" fill="var(--accent-soft)" stroke="none"/>
+                        <rect x="628" y="120" width="76" height="12" rx="3" fill="var(--accent-soft)" stroke="none"/>
+                        <path d="M604 152 h110" stroke-opacity=".25"/>
+                    </g>
+
+                    <!-- Flow -->
+                    <path d="M186 100 H290" stroke-width="2.5" marker-end="url(#arrow)"/>
+                    <path d="M472 100 H572" stroke-width="2.5" marker-end="url(#arrow)"/>
+
+                    <!-- Grading loop: from the answers back to the program, with a seal -->
+                    <path d="M660 36 V-8 H436 V38" stroke-width="1.8" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+                    <circle cx="556" cy="-8" r="13" fill="var(--surface)" stroke-width="2"/>
+                    <path d="M549 -8 l5 5 l9 -10" stroke="#15803d" stroke-width="2.5"/>
+                    <text x="556" y="-28" text-anchor="middle" font-size="12.5" fill="currentColor" stroke="none" opacity=".7">checked against lawyers</text>
+
+                    <!-- Labels: few words -->
+                    <g fill="currentColor" stroke="none" text-anchor="middle" font-size="15" font-weight="600">
+                        <text x="96" y="200">Messy documents</text>
+                        <text x="380" y="200">AI program</text>
+                        <text x="660" y="196">Clean answers</text>
+                    </g>
+                    <g fill="currentColor" stroke="none" text-anchor="middle" font-size="12.5" opacity=".7">
+                        <text x="96" y="218">private, as they are</text>
+                        <text x="380" y="218">what I build</text>
+                        <text x="660" y="212">each with its quote</text>
+                    </g>
+                </svg>
+            </figure>
+            <p class="muted small">Here the documents are commercial contracts, but the same program shape works for
+                invoices, medical reports or support tickets. What changes is the questions and the answer key.</p>
+
+            <h2>What we want to solve</h2>
+            <p>When a company signs a contract, a lawyer reads it and asks the same questions every time:
+                <em>Who signed it? When does it end? Does it renew by itself? Can we get out of it?</em>
+                It takes a while, and every contract is written differently.</p>
+            <p>We want a program that answers those questions for them. But an answer alone is not enough:
+                the lawyer has to be able to check it. So every answer must come with <strong>the exact words
+                from the contract</strong> it was read from. If the program is wrong, the lawyer sees it in
+                seconds. If it makes up words that are not in the contract, nobody will trust it again.</p>
+
+            <h2>What a real contract looks like</h2>
+            <p>These are real contracts that US companies had to make public. This is how one starts
+                (an agency agreement between GE Capital and a store chain, 2005):</p>
+            <blockquote class="contract">THIS AGENCY AGREEMENT, dated <mark>November 9, 2005</mark> ("Agreement"),
+                between <mark>General Electric Capital Corporation</mark>, a Delaware corporation (together with its
+                successors and assigns, if any, "Lessor"), and <mark>Duckwall-Alco Stores, Inc.</mark>, a Kansas
+                corporation (the "Company"). Capitalized terms not defined herein shall have the meanings assigned
+                to them in the Lease (as that term is defined below).</blockquote>
+            <p>Several pages later, the part that says how to get out of it:</p>
+            <blockquote class="contract">…<mark>either party may terminate this Agreement at any time upon
+                ____________ (______30________) days written notice to the other party</mark>; provided however that
+                such termination shall not act as a termination of any Equipment leased hereunder.</blockquote>
+            <p>The highlighted parts are what a lawyer marked. Why a program finds this hard:</p>
+            <div class="cards">
+                <div><h3>They are long</h3><p>About 10 pages on average, up to 30. The answer can be anywhere.</p></div>
+                <div><h3>Names change</h3><p>“General Electric Capital Corporation” is called “Lessor” from the next line on.</p></div>
+                <div><h3>They point elsewhere</h3><p>“As defined in the Lease”, and the Lease is not in the file.</p></div>
+                <div><h3>The text is dirty</h3><p>Blanks filled by hand, words split in two (“15t h day”), page headers.</p></div>
+                <div><h3>Missing is an answer</h3><p>This contract says nothing about which law applies. The program must say “not there”, not guess.</p></div>
+            </div>
+
+            <h2>The ten questions</h2>
+            <p class="muted" id="gold-info"></p>
+            <table id="questions">
+                <thead><tr><th>Question</th><th>What the answer looks like</th><th class="num">Contracts that have it</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <p class="muted small">Contracts and lawyer marks: CUAD, by The Atticus Project (CC BY 4.0).</p>
+        </section>
+
+        <!-- ============ 2 · How we grade it ============ -->
+        <section role="tabpanel" id="evals" aria-labelledby="tab-evals" hidden>
+            <h2>The answer key</h2>
+            <p>Lawyers already read these 40 contracts and marked where each answer is. 40 contracts × 10
+                questions = <strong>400 questions</strong>. In 222 the answer is in the contract; in 178 it isn’t,
+                and the right answer is “not there”.</p>
+            <p>An answer counts as right only if the quoted words <strong>land on what the lawyer marked</strong>.
+                Pointing at the wrong paragraph sends the lawyer to the wrong place, so it counts as wrong.</p>
+
+            <h2>Every question ends in one of four boxes</h2>
+            <p>Real numbers from the simple solution (tab 3):</p>
+            <div class="grid4">
+                <div class="cell ok-bg"><b>112</b><span>It said “here”, and it was there<br><em>found it</em></span></div>
+                <div class="cell bad-bg"><b>70</b><span>It said “here”, but it wasn’t (or it pointed at the wrong place)<br><em>false alarm</em></span></div>
+                <div class="cell bad-bg"><b>110</b><span>It was there, but it didn’t find it (or found the wrong place)<br><em>missed it</em></span></div>
+                <div class="cell ok-bg"><b>149</b><span>It said “not there”, and it wasn’t<br><em>correctly empty</em></span></div>
+            </div>
+            <p class="muted small">They add up to 441, not 400: pointing at the wrong place counts as a false alarm
+                <em>and</em> a miss (41 times), because it fails twice: it sends you somewhere wrong and the real answer stays hidden.</p>
+
+            <h2>Two questions every grade comes from</h2>
+            <figure class="diagram" role="img" aria-label="Two overlapping circles. Left: 222 real answers. Right: 182 times the program said here. Overlap: 112 found correctly.">
+                <svg viewBox="0 0 560 262" xmlns="http://www.w3.org/2000/svg" font-family="Inter, sans-serif">
+                    <circle cx="215" cy="125" r="105" fill="#15803d" fill-opacity=".10" stroke="#15803d" stroke-width="2"/>
+                    <circle cx="345" cy="125" r="95" fill="var(--accent)" fill-opacity=".10" stroke="var(--accent)" stroke-width="2"/>
+                    <g text-anchor="middle" fill="currentColor">
+                        <text x="160" y="118" font-size="24" font-weight="700">110</text>
+                        <text x="160" y="138" font-size="12">missed</text>
+                        <text x="280" y="118" font-size="24" font-weight="700">112</text>
+                        <text x="280" y="138" font-size="12">found</text>
+                        <text x="398" y="118" font-size="24" font-weight="700">70</text>
+                        <text x="398" y="138" font-size="12">false alarm</text>
+                        <text x="175" y="248" font-size="13" font-weight="600" fill="#15803d">222 real answers</text>
+                        <text x="380" y="248" font-size="13" font-weight="600" fill="var(--accent)">182 times it said “here”</text>
+                    </g>
+                </svg>
+            </figure>
+            <div class="cards">
+                <div><h3>Precision: can I trust a “yes”?</h3>
+                    <p>Of the 182 times it said “here”, 112 were right.<br><strong>112 ÷ 182 = 62%.</strong>
+                    Low precision means the lawyer wastes time on false alarms.</p></div>
+                <div><h3>Recall: does it find what’s there?</h3>
+                    <p>Of the 222 real answers, it found 112.<br><strong>112 ÷ 222 = 50%.</strong>
+                    Low recall means things slip through: a renewal clause nobody saw.</p></div>
+            </div>
+
+            <h2>F1: one grade that needs both</h2>
+            <p>To compare attempts we want one number. F1 combines precision and recall:</p>
+            <p class="formula">F1 = 2 × P × R ÷ (P + R) = 2 × 0.62 × 0.50 ÷ 1.12 = <strong>55%</strong></p>
+            <p>It is a special average (the <em>harmonic mean</em>) that is <strong>pulled down by the weaker of the
+                two</strong>. That is the whole point. Two cheaters show why:</p>
+            <table>
+                <thead><tr><th>Cheater</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Normal average</th><th class="num">F1</th></tr></thead>
+                <tbody>
+                    <tr><td><strong>The cautious one</strong>: answers just 1 question it is sure of, and gets it right</td>
+                        <td class="num">100%</td><td class="num">0.5%</td><td class="num bad">50%</td><td class="num ok">1%</td></tr>
+                    <tr><td><strong>The yes-man</strong>: says “here” to all 400 and happens to land on 200</td>
+                        <td class="num">50%</td><td class="num">90%</td><td class="num bad">70%</td><td class="num">64%</td></tr>
+                    <tr><td><strong>Simple solution</strong> (tab 3)</td>
+                        <td class="num">62%</td><td class="num">50%</td><td class="num">56%</td><td class="num">55%</td></tr>
+                </tbody>
+            </table>
+            <p>A normal average gives the useless cautious one 50%. F1 gives it 1%. You can’t score well on F1 by
+                being good at only one of the two.</p>
+
+            <h2>Why F1 and not something else</h2>
+            <div class="cards">
+                <div><h3>Not “% of questions right”</h3>
+                    <p>A program that always says “not there” gets 45% of the 400 right without reading anything.
+                    On exclusivity (only 10 of 40 contracts have it) it gets <strong>75%</strong>. F1 gives it 0%,
+                    because it never finds anything. When most answers are “no”, plain % right rewards laziness.</p></div>
+                <div><h3>Not precision alone</h3>
+                    <p>The cautious cheater gets 100%. A tool that finds almost nothing is useless.</p></div>
+                <div><h3>Not recall alone</h3>
+                    <p>Say “here” everywhere and recall goes up. The lawyer drowns in false alarms.</p></div>
+                <div><h3>Not an AI judging the AI</h3>
+                    <p>Asking another model “is this answer good?” is fuzzy and can be lenient. Here the check is
+                    exact: does the quote land on the lawyer’s mark, yes or no.</p></div>
+            </div>
+            <p><strong>What F1 doesn’t capture:</strong> it treats a miss and a false alarm as equally bad. For a lawyer,
+                missing a liability cap is probably worse than checking one false alarm. If that matters, the next step is
+                a version that weights recall more (F2). That’s why precision and recall are always shown next to F1.</p>
+            <p class="muted small">“Micro” F1 means the 400 questions are pooled into one grade. Frequent questions
+                (who signed) weigh more than rare ones (renewal), so we also show the grade per question.</p>
+
+            <h2>Beyond being right</h2>
+            <p>A program can score well and still be unusable. These are checked on every attempt too:</p>
+            <table id="metrics">
+                <thead><tr><th>What we ask</th><th>Goal</th></tr></thead>
+                <tbody></tbody>
+            </table>
+            <p class="muted small">Limit to keep in mind: all 40 contracts are under about 30 pages, so these numbers
+                say nothing yet about very long contracts.</p>
+
+            <h2>Every attempt so far</h2>
+            <p class="muted">One row per attempt, never deleted. Any AI has to beat the simple solution to be worth paying for.</p>
+            <table id="runs">
+                <thead><tr><th>Who answered</th><th class="num">F1</th><th class="num">Precision</th><th class="num">Recall</th>
+                    <th class="num">Made-up quotes</th><th class="num">Cost per contract</th><th class="num">Slow case</th></tr></thead>
+                <tbody></tbody>
+            </table>
+        </section>
+
+        <!-- ============ 3 · Simple solution ============ -->
+        <section role="tabpanel" id="baseline" aria-labelledby="tab-baseline" hidden>
+            <h2>First, the simplest thing that could work</h2>
+            <p>No AI. Just a list of keywords for each question, the way you would use Ctrl+F. For example:</p>
+            <ul>
+                <li><strong>Which law applies?</strong> Look for “governed by” and take that sentence.</li>
+                <li><strong>Does it renew by itself?</strong> Look for “automatically renew” or “renewal term”.</li>
+                <li><strong>When was it signed?</strong> Look for “dated” or “entered into” followed by a date, and take just the date.</li>
+            </ul>
+            <p>Why bother? Because it <strong>can never make up a quote</strong> (it only copies text) and it
+                <strong>costs nothing</strong>. It sets the bar: if an AI can’t beat this, it’s not worth paying for.</p>
+
+            <h2>How it did</h2>
+            <div class="stat-row" id="baseline-stats"></div>
+            <table id="baseline-fields">
+                <thead><tr><th>Question</th><th class="num">Grade</th><th class="num">When it says yes, it’s right</th><th class="num">Of the real answers, it finds</th></tr></thead>
+                <tbody></tbody>
+            </table>
+
+            <h2>What we learned</h2>
+            <div class="cards">
+                <div><h3>Good when the wording is fixed</h3><p>“Can’t assign without consent”, “governed by the laws of”: almost every contract says it the same way.</p></div>
+                <div><h3>Bad when there are many ways to say it</h3><p>Exclusivity, liability caps and start dates are written in dozens of ways.</p></div>
+                <div><h3>Words are not meaning</h3><p>“Exclusive remedy”, “exclusive jurisdiction”, “exclusive of taxes”: none of them is an exclusivity deal. You need to understand the sentence. This is where AI should help first.</p></div>
+                <div><h3>A mistake on the way</h3><p>The first version quoted the whole sentence for dates and scored zero: lawyers mark only the date. The grading was right; the program was wrong.</p></div>
+            </div>
+
+        </section>
+
+        <!-- ============ 4 · AI solution ============ -->
+        <section role="tabpanel" id="llm" aria-labelledby="tab-llm" hidden>
+            <h2>The AI solution</h2>
+            <p>We give a language model the whole contract and the ten questions, and ask for the answers in a
+                fixed form. Then we don’t trust it: we check.</p>
+            <div class="cards">
+                <div><h3>1 · Ask</h3><p>The full contract plus the ten questions, in one request. Same settings every time, so results can be repeated.</p></div>
+                <div><h3>2 · Fixed form</h3><p>The answer must follow a fixed form: for each question, “there or not”, the exact words, and a short answer.</p></div>
+                <div><h3>3 · Check the form</h3><p>If the form is broken, it gets one second chance with the error. We count how often that happens.</p></div>
+                <div><h3>4 · Check the quotes</h3><p>Every quote is searched for in the contract. If it isn’t there, it’s counted as made up.</p></div>
+            </div>
+            <p>The main model is <strong>gpt-oss</strong>, an open model: a company could run it on its own servers, so private contracts never leave the building. We can swap it for others (Gemini, GPT, Claude…) and grade it on the same 400 questions, to compare
+                how good, how cheap and how fast each one is.</p>
+
+            <h2>How it did against the simple solution</h2>
+            <div id="llm-results"></div>
+
+            <h2>Exactly what the model gets, and what it must give back</h2>
+            <div id="llm-request"></div>
+
+        </section>
+    </main>
+
+    <script>
+    const BASELINE = "keyword-baseline";
+
+    // Plain-language version of each field, for people who are not lawyers.
+    const QUESTIONS = {
+        parties: ["Who signed it?", "Company names, as written"],
+        agreement_date: ["When was it signed?", "A date"],
+        effective_date: ["When does it start to count?", "A date"],
+        expiration_date: ["When does it end?", "A date or the end-of-term sentence"],
+        governing_law: ["Which country or state’s law applies?", "The sentence that says it"],
+        renewal_term: ["Does it renew by itself?", "The renewal sentence"],
+        anti_assignment: ["Can one side hand it to someone else?", "The sentence that forbids or limits it"],
+        cap_on_liability: ["Is there a maximum anyone has to pay if things go wrong?", "The sentence with the limit"],
+        exclusivity: ["Is anyone tied to only this partner?", "The exclusivity sentence"],
+        termination_for_convenience: ["Can a side walk away without a reason?", "The exit sentence"],
+    };
+    const q = (key) => (QUESTIONS[key] || [key])[0];
+
+    const pct = (x) => x == null ? "–" : Math.round(x * 100) + "%";
+    const usd = (x) => !x ? "free" : "$" + x.toFixed(4);
+    const secs = (x) => x == null ? "–" : (x < 1 ? `${Math.round(x * 1000)} ms` : `${x.toFixed(1)} s`);
+    const day = (r) => r.created_at.slice(0, 10);
+    const who = (r) => r.extractor === BASELINE ? "Keyword search (no AI)" : (r.model || r.extractor);
+    const modelName = (r) => r.model || r.extractor;
+    const short = (r) => r.extractor === BASELINE ? "Keywords" : modelName(r).split("/").pop();
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+    const $ = (sel) => document.querySelector(sel);
+    const getJson = async (url, opts) => {
+        const r = await fetch(url, opts);
+        if (!r.ok) throw new Error(`${r.status} ${await r.text()}`);
+        return r.json();
+    };
+
+    // ---- Tabs, addressable as #problem, #evals, #baseline, #llm ----
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function showTab(id, push) {
+        if (!tabs.some((t) => t.getAttribute("aria-controls") === id)) id = "problem";
+        for (const t of tabs) {
+            const on = t.getAttribute("aria-controls") === id;
+            t.setAttribute("aria-selected", on);
+            t.tabIndex = on ? 0 : -1;
+            document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+        }
+        if (push) history.replaceState(null, "", "#" + id);
+    }
+    tabs.forEach((t, i) => {
+        t.addEventListener("click", () => showTab(t.getAttribute("aria-controls"), true));
+        t.addEventListener("keydown", (e) => {
+            const step = {ArrowRight: 1, ArrowLeft: -1}[e.key];
+            if (!step) return;
+            const next = tabs[(i + step + tabs.length) % tabs.length];
+            next.focus(); next.click();
+        });
+    });
+    window.addEventListener("hashchange", () => showTab(location.hash.slice(1)));
+    showTab(location.hash.slice(1));
+
+    // ---- Checks beyond being right: [plain question, technical name, why it matters, goal, value] ----
+    const METRICS = [
+        ["Does it make up quotes?", "ungrounded quote rate",
+            "A quote that isn’t in the contract is the one mistake that makes a legal team stop trusting the tool.",
+            "never (0%)", (r) => pct(r.health.ungrounded_quote_rate)],
+        ["Does it answer in the right form first time?", "schema valid first try",
+            "Other systems read the output. If the form breaks, they break.", "always (100%)",
+            (r) => pct(r.health.schema_valid_first_try_rate)],
+        ["Does it crash?", "error rate", "A contract that fails is a contract nobody reviewed.", "never (0%)",
+            (r) => pct(r.health.error_rate)],
+        ["How much does one contract cost?", "cost per document",
+            "A company has thousands of contracts. Cents per contract add up.", "as low as possible",
+            (r) => usd(r.health.cost_per_document_usd)],
+        ["How long does a slow contract take?", "p95 latency",
+            "Not the average: 95 of 100 contracts are faster than this. Users notice the slow ones.",
+            "as low as possible", (r) => secs(r.health.latency_p95_s)],
+    ];
+
+    const stats = (r) => [["overall grade", pct(r.overall.f1)], ["made-up quotes", pct(r.health.ungrounded_quote_rate)],
+            ["per contract", usd(r.health.cost_per_document_usd)], ["slow case", secs(r.health.latency_p95_s)]]
+        .map(([l, v]) => `<div class="stat"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+
+    const fieldRows = (r) => r.fields.map((f) => `<tr><td>${esc(q(f.key))}</td><td class="num">${pct(f.f1)}</td>
+        <td class="num">${pct(f.precision)}</td><td class="num">${pct(f.recall)}</td></tr>`).join("");
+
+    // ---- AI vs the simple solution: every number side by side, with who wins ----
+    // [label, value getter, format, true when higher is better]
+    const VERSUS = [
+        ["Overall grade (F1)", (r) => r.overall.f1, pct, true],
+        ["When it says yes, it’s right (precision)", (r) => r.overall.precision, pct, true],
+        ["Of the real answers, it finds (recall)", (r) => r.overall.recall, pct, true],
+        ["Made-up quotes", (r) => r.health.ungrounded_quote_rate, pct, false],
+        ["Right form first time", (r) => r.health.schema_valid_first_try_rate, pct, true],
+        ["Crashed contracts", (r) => r.health.error_rate, pct, false],
+        ["Cost per contract", (r) => r.health.cost_per_document_usd, usd, false],
+        ["Slow case (p95)", (r) => r.health.latency_p95_s, secs, false],
+    ];
+
+    // A difference in plain words: "+21 pts" for rates, "×40" for cost and time, coloured by who wins.
+    function delta(a, b, fmt, higherBetter) {
+        if (a == null || b == null) return "–";
+        const same = fmt === pct ? Math.round(Math.abs(b - a) * 100) === 0 : Math.abs(b - a) < 1e-9;
+        if (same) return `<span class="muted">same</span>`;
+        const better = higherBetter ? b > a : b < a;
+        const text = fmt === pct ? `${b > a ? "+" : "−"}${Math.round(Math.abs(b - a) * 100)} pts`
+            : a > 0 ? `×${(b / a).toFixed(b / a < 10 ? 1 : 0)}` : `+${fmt(b)}`;
+        return `<span class="${better ? "ok" : "bad"}">${text}</span>`;
+    }
+
+    function versus(base, r) {
+        const name = esc(who(r));
+        const gain = Math.round((r.overall.f1 - base.overall.f1) * 100);
+        const verdict = gain > 0 ? `beats the simple solution by <strong>${gain} points</strong>`
+            : gain < 0 ? `is <strong>${-gain} points worse</strong> than the simple solution`
+            : `ties with the simple solution`;
+        const baseField = Object.fromEntries(base.fields.map((f) => [f.key, f]));
+        const fields = r.fields.map((f) => {
+            const b = baseField[f.key];
+            return `<tr><td>${esc(q(f.key))}</td><td class="num">${pct(b?.f1)}</td><td class="num">${pct(f.f1)}</td>
+                <td class="num">${delta(b?.f1, f.f1, pct, true)}</td></tr>`;
+        }).join("");
+        return `<h3>${name} <span class="muted">· ${esc(day(r))}</span></h3>
+            <div class="vs">
+                <div class="${gain < 0 ? "win" : ""}"><b>${pct(base.overall.f1)}</b><span>Keyword search</span></div>
+                <div class="vs-mid">vs</div>
+                <div class="${gain > 0 ? "win" : ""}"><b>${pct(r.overall.f1)}</b><span>${name}</span></div>
+            </div>
+            <p>On the same 400 questions, ${name} ${verdict}.</p>
+            <table>
+                <thead><tr><th></th><th class="num">Keyword search</th><th class="num">${name}</th><th class="num">Difference</th></tr></thead>
+                <tbody>${VERSUS.map(([label, get, fmt, hb]) => `<tr><td>${esc(label)}</td>
+                    <td class="num">${fmt(get(base))}</td><td class="num">${fmt(get(r))}</td>
+                    <td class="num">${delta(get(base), get(r), fmt, hb)}</td></tr>`).join("")}</tbody>
+            </table>
+            <h4>Question by question (grade)</h4>
+            <table>
+                <thead><tr><th>Question</th><th class="num">Keyword search</th><th class="num">${name}</th><th class="num">Difference</th></tr></thead>
+                <tbody>${fields}</tbody>
+            </table>`;
+    }
+
+    // ---- The full request: instructions, questions + contract, and the answer form ----
+    // Mirrors SYSTEM_PROMPT, _user_prompt and _json_schema in openrouter_llm.py.
+    const SYSTEM_PROMPT = `You review commercial contracts for a legal team.
+
+For each requested field, decide whether the contract contains it. If it does:
+- copy 1 to 3 quotes from the contract that a lawyer would highlight for this field; for
+  entity fields (parties, dates) quote only the name or the date as written, not the sentence;
+- each quote must be copied character for character from the contract: no paraphrasing, no
+  ellipses, no added words, at most 600 characters; prefer the shortest passage that
+  fully supports the answer;
+- give a short normalised value (e.g. a date as YYYY-MM-DD, a jurisdiction, party names
+  separated by "; ", or a one-line summary of the clause).
+If the field is not in the contract, set present to false and leave quotes empty.
+Answer only with JSON matching the schema.`;
+
+    const ANSWER_SCHEMA = (keys) => ({
+        type: "object", additionalProperties: false, required: ["fields"],
+        properties: {fields: {type: "array", items: {
+            type: "object", additionalProperties: false, required: ["field", "present", "quotes", "value"],
+            properties: {
+                field: {type: "string", enum: keys},
+                present: {type: "boolean"},
+                quotes: {type: "array", items: {type: "string"}},
+                value: {type: ["string", "null"]},
+            },
+        }}},
+    });
+
+    function renderRequest(meta, run) {
+        const example = meta.contracts[0];
+        const questions = "Fields:\n" + meta.fields.map((f) => `- ${f.key} (${f.label}, ${f.kind}): ${f.definition}`).join("\n")
+            + `\n\nContract "${example.title}":\n<contract>\n[the whole contract, word for word: ${Math.round(example.chars / 1000)}k characters]\n</contract>`;
+        const doc = run?.documents.find((d) => d.contract_id === example.id);
+        const answer = doc && {fields: doc.fields.map((f) => ({
+            field: f.field, present: f.predicted_present, quotes: f.quotes.map((x) => x.text), value: f.value}))};
+        $("#llm-request").innerHTML = `
+            <p>One request per contract, in two messages, plus a form the answer has to fit.</p>
+            <h3>1 · The instructions</h3>
+            <p class="small muted">Sent as the “system” message: who it is and the rules. The same for every contract.</p>
+            <pre class="prompt">${esc(SYSTEM_PROMPT)}</pre>
+            <h3>2 · The ten questions and the contract</h3>
+            <p class="small muted">Sent as the “user” message. Each question is the definition lawyers used when they marked
+                the contracts, so the model and the answer key mean the same thing. Then the full contract.</p>
+            <pre class="prompt">${esc(questions)}</pre>
+            <h3>3 · The form the answer must fit</h3>
+            <p class="small muted">Sent as the response format. For each of the ten questions: is it there, the exact words, and a
+                short answer. Anything that doesn’t fit is rejected and asked again once.</p>
+            <details><summary>The form, as the model sees it (JSON schema)</summary>
+                <pre class="prompt">${esc(JSON.stringify(ANSWER_SCHEMA(meta.fields.map((f) => f.key)), null, 2))}</pre></details>
+            ${answer ? `<details><summary>A real answer: ${esc(modelName(run))} on “${esc(example.title)}”</summary>
+                <pre class="prompt">${esc(JSON.stringify(answer, null, 2))}</pre></details>` : ""}`;
+    }
+
+    async function loadResults() {
+        const [runs, meta] = await Promise.all(
+            ["data/runs/index.json", "data/meta.json"].map((u) => getJson(u)));
+        const reports = await Promise.all(runs.map((r) => getJson(`data/runs/${r.run_id}.json`)));
+
+        // 1 · The problem
+        $("#gold-info").textContent = `Out of the ${meta.contracts.length} contracts we use:`;
+        $("#questions tbody").innerHTML = meta.fields.map((f) => `<tr><td>${esc(q(f.key))}</td>
+            <td>${esc((QUESTIONS[f.key] || [, f.definition])[1])}</td>
+            <td class="num">${f.present_in} of ${meta.contracts.length}</td></tr>`).join("");
+
+        // 2 · How we grade it
+        const latest = reports[reports.length - 1];
+        if (latest) {
+            // One column per attempt (the simple solution plus the last four), so versions read side by side.
+            const shown = [reports.find((r) => r.extractor === BASELINE), ...reports.filter((r) => r.extractor !== BASELINE).slice(-4)]
+                .filter(Boolean);
+            $("#metrics thead tr").innerHTML = `<th>What we ask</th><th>Goal</th>` +
+                shown.map((r) => `<th class="num">${esc(short(r))}</th>`).join("");
+            $("#metrics tbody").innerHTML = METRICS.map(([ask, name, why, goal, val]) => `<tr>
+                <td>${esc(ask)}<div class="muted small">${esc(name)} · ${esc(why)}</div></td><td>${esc(goal)}</td>
+                ${shown.map((r) => `<td class="num">${esc(val(r))}</td>`).join("")}</tr>`).join("");
+        }
+        $("#runs tbody").innerHTML = reports.map((r) => `<tr><td>${esc(who(r))}<div class="muted small">${esc(day(r))}</div></td>
+            <td class="num"><strong>${pct(r.overall.f1)}</strong></td>
+            <td class="num">${pct(r.overall.precision)}</td><td class="num">${pct(r.overall.recall)}</td>
+            <td class="num">${pct(r.health.ungrounded_quote_rate)}</td>
+            <td class="num">${usd(r.health.cost_per_document_usd)}</td><td class="num">${secs(r.health.latency_p95_s)}</td></tr>`).join("");
+
+        // 3 · Simple solution
+        const baseRuns = reports.filter((r) => r.extractor === BASELINE);
+        const base = baseRuns[baseRuns.length - 1];
+        if (base) {
+            $("#baseline-stats").innerHTML = stats(base);
+            $("#baseline-fields tbody").innerHTML = fieldRows(base);
+        }
+
+        // 4 · AI solution
+        const llm = reports.filter((r) => r.extractor !== BASELINE);
+        const latestByModel = {};
+        for (const r of llm) latestByModel[modelName(r)] = r;
+        $("#llm-results").innerHTML = !llm.length
+            ? `<p class="muted">Not run yet. When it is, it will be compared here with the simple
+                solution’s ${base ? pct(base.overall.f1) : "–"}.</p>`
+            : !base ? Object.values(latestByModel).map((r) => `<div class="stat-row">${stats(r)}</div>`).join("")
+            : Object.values(latestByModel).map((r) => versus(base, r)).join("");
+        renderRequest(meta, llm[llm.length - 1]);
+    }
+
+    loadResults()
+        .catch((e) => { $("#gold-info").textContent = `Could not load the results: ${e}`; });
+    </script>
+</body>
+</html>

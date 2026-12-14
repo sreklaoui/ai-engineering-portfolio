@@ -9,6 +9,8 @@ services:
       - "8000:80"
     volumes:
       - ${SITE_DIR:-../sreklaoui.github.io}:/usr/share/nginx/html:ro
+      # Project pages are developed next to their code and copied to the site repo when ready.
+      - ./01-document-intelligence/site:/usr/share/nginx/html/portfolio/document-intelligence:ro
 
   api-01:
     build: ./01-document-intelligence

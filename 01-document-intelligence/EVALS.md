@@ -26,6 +26,7 @@ One row per run. Rows are never deleted. Full reports in `results/`.
 | Date | Run | P | R | F1 | Ungrounded | $/doc | p95 | Notes |
 |------|-----|---|---|----|-----------|-------|-----|-------|
 | 2026-12-13 | keyword-baseline | 0.615 | 0.505 | 0.554 | 0.000 | 0 | 0.01 s | regex rules; quotes value for entities |
+| 2026-12-14 | gpt-oss-120b | 0.748 | 0.694 | 0.720 | 0.046 | 0.0009 | 26.2 s | 12 quotes not in the text: the model tidied dirty text |
 
 ## Findings
 
@@ -36,3 +37,10 @@ One row per run. Rows are never deleted. Full reports in `results/`.
   courts having exclusive jurisdiction, "sole and exclusive property", prices "exclusive of"
   taxes. Telling these apart needs the meaning of the clause, which is the first thing an LLM
   should fix.
+- gpt-oss-120b beats the baseline by 17 points, most on the clauses that need meaning:
+  Exclusivity 0.19 → 0.67, Termination for Convenience 0.33 → 0.78, Renewal Term 0.71 → 1.00.
+  It barely moves Cap On Liability (0.24 → 0.25) and slips on Agreement Date (0.72 → 0.70).
+- Its 12 ungrounded quotes are corrections of the contract's own noise, not inventions:
+  “as as of this 1s t day” quoted as “as of this 1st day”, hyphens swapped for non-breaking ones.
+  A prompt asking it to copy mistakes as they are was tried: ungrounded quotes fell 12 → 3, but F1
+  moved ~1 point in a single run, within run-to-run noise. Not kept: it didn't change the story.

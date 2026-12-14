@@ -1,0 +1,5483 @@
+{
+ "schema_version": 1,
+ "run_id": "2026-12-14-llm-1413f6fe",
+ "created_at": "2026-12-14T12:16:23+00:00",
+ "extractor": "llm",
+ "model": "openai/gpt-oss-120b",
+ "mode": "batch",
+ "documents": [
+  {
+   "contract_id": "alcostoresinc-12-14-2005-ex-10-26-agency-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 3.553,
+   "cost_usd": 0.000541,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "General Electric Capital Corporation; Duckwall-Alco Stores, Inc.",
+     "quotes": [
+      {
+       "text": "General Electric Capital Corporation",
+       "grounded": true,
+       "start": 102,
+       "end": 138
+      },
+      {
+       "text": "Duckwall-Alco Stores, Inc.",
+       "grounded": true,
+       "start": 229,
+       "end": 254
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2005-11-09",
+     "quotes": [
+      {
+       "text": "November 9, 2005",
+       "grounded": true,
+       "start": 62,
+       "end": 78
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "2006-10-31",
+     "quotes": [
+      {
+       "text": "October 31, 2006",
+       "grounded": true,
+       "start": 9098,
+       "end": 9114
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "30 days written notice",
+     "quotes": [
+      {
+       "text": "either party may terminate this Agreement at any time upon ____________ (______30________) days written notice to the other party",
+       "grounded": true,
+       "start": 9249,
+       "end": 9378
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "ambassadoreyeweargroupinc-11-17-1997-ex-10-28-endorsement-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 44.841,
+   "cost_usd": 0.000574,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Kathy Ireland, Inc.; The Sterling/Winters Co.; Diplomat Ambassador Eyewear Group",
+     "quotes": [
+      {
+       "text": "Kathy Ireland, Inc.",
+       "grounded": true,
+       "start": 228,
+       "end": 246
+      },
+      {
+       "text": "The Sterling/Winters Co.",
+       "grounded": true,
+       "start": 320,
+       "end": 343
+      },
+      {
+       "text": "Diplomat Ambassador Eyewear Group",
+       "grounded": true,
+       "start": 581,
+       "end": 614
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1995-08-24",
+     "quotes": [
+      {
+       "text": "August 24, 1995",
+       "grounded": true,
+       "start": 152,
+       "end": 167
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1995-08-01",
+     "quotes": [
+      {
+       "text": "August 1, 1995",
+       "grounded": true,
+       "start": 2665,
+       "end": 2679
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2000-01-30",
+     "quotes": [
+      {
+       "text": "January 30, 2000",
+       "grounded": true,
+       "start": 2699,
+       "end": 2715
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "State of California",
+     "quotes": [
+      {
+       "text": "This Agreement shall be governed by and construed in accordance with the laws of the State of California",
+       "grounded": true,
+       "start": 35819,
+       "end": 35929
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Written consent of KI, Inc. required for any assignment",
+     "quotes": [
+      {
+       "text": "This Agreement and all rights and duties hereunder are personal to Diplomat and shall not, without the written consent of KI, Inc., be assigned, mortgaged, sublicensed or otherwise encumbered by Diplomat or by operation of law.",
+       "grounded": true,
+       "start": 33521,
+       "end": 33747
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Exclusive for listed products",
+     "quotes": [
+      {
+       "text": "The license hereby granted shall be exclusive as to the products described in subparagraphs 2.(a)(1) and (2) of this Agreement, but nonexclusive as to all other products covered by this Agreement.",
+       "grounded": true,
+       "start": 6873,
+       "end": 7068
+      }
+     ]
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "agapeatpcorp-20191202-10-ka-ex-10-1-11911128-ex-10-1-supply-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 10.404,
+   "cost_usd": 0.000916,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "ORGANIC PREPARATIONS INC.; AGAPE ATP INTERNATIONAL HOLDING LIMITED",
+     "quotes": [
+      {
+       "text": "ODM - SUPPLY AGREEMENT BETWEEN: ORGANIC PREPARATIONS INC. 2nd Floor, Transpacific Haus Lini Highway, Port Vila. Vanuatu \"the Manufacturer\" -- AND -- AGAPE ATP INTERNATIONAL HOLDING LIMITED Unit 05, 4F, Energy Plaza No. 92, Granville Road Tsim Sha Tsui East Kowloon, Hong Kong \"the Customer\"",
+       "grounded": true,
+       "start": 0,
+       "end": 290
+      },
+      {
+       "text": "BETWEEN: ORGANIC PREPARATIONS INC. 2nd Floor, Transpacific Haus Lini Highway, Port Vila. Vanuatu ('the Manufacturer') of one part AND: AGAPE ATP INTERNATIONAL HOLDING LIMITED Unit 05, 4F, Energy Plaza No. 92, Granville Road Tsim Sha Tsui East Kowloon, Hong Kong ('the Customer') of the other part",
+       "grounded": true,
+       "start": 417,
+       "end": 713
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2018-01-15",
+     "quotes": [
+      {
+       "text": "THIS AGREEMENT is made on the 15t h day of January 2018.",
+       "grounded": true,
+       "start": 360,
+       "end": 415
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2018-01-15",
+     "quotes": [
+      {
+       "text": "This agreement commences upon execution of this document.",
+       "grounded": true,
+       "start": 1113,
+       "end": 1169
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "England",
+     "quotes": [
+      {
+       "text": "This agreement shall be governed by the Laws of England (English common and statutory Law).",
+       "grounded": true,
+       "start": 11594,
+       "end": 11684
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Automatic ten‑year renewals; six‑month notice to terminate",
+     "quotes": [
+      {
+       "text": "This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term. A six (6) months notice must be given by either party of their intention to terminate relations due to any reason other than breach of this agreement.",
+       "grounded": true,
+       "start": 1240,
+       "end": 1543
+      }
+     ]
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires prior written consent of the other party",
+     "quotes": [
+      {
+       "text": "The Manufacturer may not transfer or assign any of its rights or obligations under this agreement without the prior written consent of the Customer. The Customer may not freely transfer or assign its rights or obligations under this agreement without the prior written consent of the Manufacturer.",
+       "grounded": true,
+       "start": 14946,
+       "end": 15242
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Customer is sole exclusive agent for the products",
+     "quotes": [
+      {
+       "text": "The Manufacturer wishes to appoint the Customer to be the sole and exclusive agent for the promotion, sales, marketing distribution and administration of the Products listed in schedule A of this agreement.",
+       "grounded": true,
+       "start": 727,
+       "end": 932
+      }
+     ]
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "Either party may terminate for any reason with six‑month notice",
+     "quotes": [
+      {
+       "text": "This agreement will be automatically renewed at the end of every ten (10) year term, with each subsequent term of renewal being for a ten (10) year term. A six (6) months notice must be given by either party of their intention to terminate relations due to any reason other than breach of this agreement.",
+       "grounded": true,
+       "start": 1240,
+       "end": 1543
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "biopurecorp-06-30-1999-ex-10-13-agency-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 26.588,
+   "cost_usd": 0.001185,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Biopure Corporation; The Butler Company",
+     "quotes": [
+      {
+       "text": "Biopure Corporation",
+       "grounded": true,
+       "start": 257,
+       "end": 276
+      },
+      {
+       "text": "THE BUTLER COMPANY",
+       "grounded": true,
+       "start": 36110,
+       "end": 36128
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1999-03-29",
+     "quotes": [
+      {
+       "text": "March 29, 1999",
+       "grounded": true,
+       "start": 226,
+       "end": 240
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1999-03-29",
+     "quotes": [
+      {
+       "text": "March 29, 1999",
+       "grounded": true,
+       "start": 226,
+       "end": 240
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Commonwealth of Massachusetts",
+     "quotes": [
+      {
+       "text": "This Agreement and all related business transactions will be governed by the laws of the Commonwealth of Massachusetts",
+       "grounded": true,
+       "start": 33184,
+       "end": 33302
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Consent required",
+     "quotes": [
+      {
+       "text": "Neither party will not assign or otherwise transfer any of its rights or obligations under this Agreement without the express prior written consent of the other party.",
+       "grounded": true,
+       "start": 31519,
+       "end": 31685
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Either party may terminate without cause with 90 days notice after 1999-01-31",
+     "quotes": [
+      {
+       "text": "(c) Either party may, at its option, terminate this Agreement without cause, effective at any time after January 31, 1999, upon giving at least ninety (90) days prior written notice of such termination to the other party.",
+       "grounded": true,
+       "start": 27632,
+       "end": 27870
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "bolivarminingcorp-05-23-2003-ex-2-1-visp-web-site-building-and-hosting-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 5.176,
+   "cost_usd": 0.00106,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "YourNetPlus.com, Inc.; Kingdom Connect, Inc.",
+     "quotes": [
+      {
+       "text": "YourNetPlus.com, Inc.",
+       "grounded": true,
+       "start": 113,
+       "end": 133
+      },
+      {
+       "text": "Kingdom Connect, Inc.",
+       "grounded": true,
+       "start": 246,
+       "end": 266
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2003-05-12",
+     "quotes": [
+      {
+       "text": "This Agreement is made on this 12th day of May 2003",
+       "grounded": true,
+       "start": 46,
+       "end": 97
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "New York",
+     "quotes": [
+      {
+       "text": "All questions regarding the validity, interpretation, performance and enforcement of the provisions of this Agreement shall be governed by the laws of the state of New York.",
+       "grounded": true,
+       "start": 8526,
+       "end": 8698
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Automatic annual renewal unless 90 days notice given",
+     "quotes": [
+      {
+       "text": "This agreement shall renew automatically each year thereafter, unless either party serves written notice of its intention not to renew, on the other at least 90 days prior to the expiration of the then current term of this agreement.",
+       "grounded": true,
+       "start": 974,
+       "end": 1206
+      }
+     ]
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires prior written consent, not unreasonably withheld",
+     "quotes": [
+      {
+       "text": "provided, however, that no rights or obligations hereunder, including but not limited to Licensee's Subscriber accounts, shall be assigned or transferred, in whole or in part, by either of the parties hereto to any person, firm or corporation without prior written consent by the other party, which consent shall not be unreasonably withheld or delayed.",
+       "grounded": true,
+       "start": 6389,
+       "end": 6741
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "berkshirehillsbancorpinc-20120809-10-q-ex-10-16-7708169-ex-10-16-endorsement-agr",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 4.533,
+   "cost_usd": 0.001433,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "GENO AURIEMMA; BERKSHIRE BANK",
+     "quotes": [
+      {
+       "text": "GENO AURIEMMA (\"Auriemma\")",
+       "grounded": true,
+       "start": 98,
+       "end": 124
+      },
+      {
+       "text": "BERKSHIRE BANK, a  Massachusetts savings bank with its principal place of business at 24 North Street, Pittsfield, MA 01210 (\"Berkshire\")",
+       "grounded": true,
+       "start": 129,
+       "end": 266
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2012-05-14",
+     "quotes": [
+      {
+       "text": "5/14/12    Sean A. Gray",
+       "grounded": true,
+       "start": 27364,
+       "end": 27387
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2016-05-31",
+     "quotes": [
+      {
+       "text": "terminating on May 31, 2016 unless sooner terminated under this Agreement.",
+       "grounded": true,
+       "start": 1198,
+       "end": 1271
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Connecticut",
+     "quotes": [
+      {
+       "text": "This Agreement shall be governed by and construed in accordance with the laws of the State of Connecticut.",
+       "grounded": true,
+       "start": 20042,
+       "end": 20147
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Consent required for assignment",
+     "quotes": [
+      {
+       "text": "The License Rights are exclusive to Berkshire and may not be assigned or in any way conveyed by Berkshire without Auriemma's  express written consent, except in the event of a merger by Berkshire with another entity offering Banking Services.",
+       "grounded": true,
+       "start": 4420,
+       "end": 4661
+      },
+      {
+       "text": "Berkshire may not assign this Agreement,  in whole or in part, without Auriemma's written consent.",
+       "grounded": true,
+       "start": 23076,
+       "end": 23173
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Auriemma grants exclusive rights and will not endorse competitors",
+     "quotes": [
+      {
+       "text": "3. EXCLUSIVITY. Auriemma expressly agrees and undertakes that:",
+       "grounded": true,
+       "start": 4726,
+       "end": 4788
+      }
+     ]
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "bizzingoinc-20120322-8-k-ex-10-17-7504499-ex-10-17-endorsement-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 20.62,
+   "cost_usd": 0.000484,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Bizzingo, Inc.; Joseph Theismann",
+     "quotes": [
+      {
+       "text": "Bizzingo, Inc.",
+       "grounded": true,
+       "start": 153,
+       "end": 166
+      },
+      {
+       "text": "Joseph Theismann",
+       "grounded": true,
+       "start": 272,
+       "end": 288
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2012-03-14",
+     "quotes": [
+      {
+       "text": "March 14, 2012",
+       "grounded": true,
+       "start": 70,
+       "end": 84
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2012-03-01",
+     "quotes": [
+      {
+       "text": "March 1, 2012",
+       "grounded": true,
+       "start": 105,
+       "end": 118
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2013-03-01",
+     "quotes": [
+      {
+       "text": "continue for a period of one (1) year (\"Term\")",
+       "grounded": true,
+       "start": 4109,
+       "end": 4156
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "One additional year by written addendum",
+     "quotes": [
+      {
+       "text": "the Parties may extend the Term for an additional year period by entering into an written addendum of the Agreement extending such term.",
+       "grounded": true,
+       "start": 4181,
+       "end": 4317
+      }
+     ]
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires prior written consent of the other party",
+     "quotes": [
+      {
+       "text": "Neither party may assign this Agreement or the rights and obligations thereunder to any third party without the prior express written approval of the other party which shall not be unreasonably withheld.",
+       "grounded": true,
+       "start": 17690,
+       "end": 17893
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Either party may terminate with 30 days written notice (Theismann)",
+     "quotes": [
+      {
+       "text": "Theismann shall have the right to terminate this Agreement at any time upon thirty (30) days' written notice to Bizzingo",
+       "grounded": true,
+       "start": 16237,
+       "end": 16357
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "cherryhillmortgageinvestmentcorp-09-26-2013-ex-10-1-strategic-alliance-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 9.233,
+   "cost_usd": 0.00043,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Freedom Mortgage Corporation; Cherry Hill Mortgage Investment Corp.",
+     "quotes": [
+      {
+       "text": "Freedom Mortgage Corporation",
+       "grounded": true,
+       "start": 82,
+       "end": 110
+      },
+      {
+       "text": "Cherry Hill Mortgage Investment Corp.",
+       "grounded": true,
+       "start": 163,
+       "end": 199
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "State of New York",
+     "quotes": [
+      {
+       "text": "This Agreement shall be governed by the laws of the State of New York, without giving effect to its principles of conflicts of laws, other than Section 5-1401 of the New York General Obligations Law.",
+       "grounded": true,
+       "start": 23921,
+       "end": 24119
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires prior written consent of the other party",
+     "quotes": [
+      {
+       "text": "This Agreement shall be binding upon and shall inure to the benefit of the Parties and their respective successors and permitted assigns; provided, however, that neither this Agreement nor any of the rights, interests or obligations hereunder shall be assigned by any Party without the prior written consent of the other Party.",
+       "grounded": true,
+       "start": 21315,
+       "end": 21641
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "chipmostechnologiesbermudaltd-04-18-2016-ex-4-72-strategic-alliance-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 17.119,
+   "cost_usd": 0.000476,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "ChipMOS TECHNOLOGIES INC.; Tsinghua Unigroup Ltd.",
+     "quotes": [
+      {
+       "text": "ChipMOS TECHNOLOGIES INC., a company incorporated under the laws of Taiwan (\"ChipMOS\")",
+       "grounded": true,
+       "start": 222,
+       "end": 308
+      },
+      {
+       "text": "Tsinghua Unigroup Ltd. (\"Tsinghua Unigroup\"), a company incorporated under the laws of the People's Republic of China (\"PRC\")",
+       "grounded": true,
+       "start": 314,
+       "end": 439
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2015-12-11",
+     "quotes": [
+      {
+       "text": "11th day of December, 2015",
+       "grounded": true,
+       "start": 161,
+       "end": 187
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Taiwan",
+     "quotes": [
+      {
+       "text": "This Agreement shall be governed by, and construed in accordance with the laws of Taiwan.",
+       "grounded": true,
+       "start": 6632,
+       "end": 6720
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Negotiation for extension six months before expiration",
+     "quotes": [
+      {
+       "text": "The Parties may negotiate for an extension of this Agreement six (6) months before the expiration of the Cooperation Period.",
+       "grounded": true,
+       "start": 5276,
+       "end": 5399
+      }
+     ]
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires prior written consent",
+     "quotes": [
+      {
+       "text": "Neither Party shall assign any rights or obligations provided herein without the prior written consent of the other Party.",
+       "grounded": true,
+       "start": 8067,
+       "end": 8188
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "cyberianoutpostinc-07-09-1998-ex-10-13-promotion-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 19.895,
+   "cost_usd": 0.00071,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "CNET, Inc.; Cyberian Outpost, Inc.",
+     "quotes": [
+      {
+       "text": "CNET, Inc.",
+       "grounded": true,
+       "start": 583,
+       "end": 592
+      },
+      {
+       "text": "Cyberian Outpost, Inc.",
+       "grounded": true,
+       "start": 31,
+       "end": 52
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1998-01-26",
+     "quotes": [
+      {
+       "text": "January 26, 1998",
+       "grounded": true,
+       "start": 558,
+       "end": 574
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1998-02-01",
+     "quotes": [
+      {
+       "text": "February 1, 1998",
+       "grounded": true,
+       "start": 11792,
+       "end": 11808
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1999-01-26",
+     "quotes": [
+      {
+       "text": "end on the first anniversary of the date of this      Agreement",
+       "grounded": true,
+       "start": 11813,
+       "end": 11876
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "California",
+     "quotes": [
+      {
+       "text": "governed by the laws of the State of California",
+       "grounded": true,
+       "start": 21849,
+       "end": 21896
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment prohibited except to transferee of substantially all business or to entity under common control",
+     "quotes": [
+      {
+       "text": "This Agreement may not be assigned by either party, except           (a) to the transferee of substantially all of the business operations           of such party (whether by asset sale, stock sale, merger or otherwise)           or (b) to any entity that controls, is controlled by or is under           common control with such party.",
+       "grounded": true,
+       "start": 19869,
+       "end": 20204
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "CNET limited to two other agreements with competing retailers during term",
+     "quotes": [
+      {
+       "text": "During the Term, CNET will not enter into more than      two other agreements under which CNET receives consideration from a      Competing Computer Products Retailer for displaying permanent links to or      other fixed promotions for such Competing Computer Products Retailer on any      CNET Site;",
+       "grounded": true,
+       "start": 12898,
+       "end": 13197
+      }
+     ]
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Termination allowed after 3 months with 30 days notice",
+     "quotes": [
+      {
+       "text": "either party may terminate this Agreement,      effective at any time after the first three months of the Term, by giving 30 days' written notice of termination to the other party",
+       "grounded": true,
+       "start": 11896,
+       "end": 12088
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "cardlyticsinc-20180112-s-1-ex-10-16-11002987-ex-10-16-maintenance-agreement3",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 6.441,
+   "cost_usd": 0.000201,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Cardlytics, Inc.; Bank of America, N.A.",
+     "quotes": [
+      {
+       "text": "Cardlytics, Inc. (\"Supplier\")",
+       "grounded": true,
+       "start": 471,
+       "end": 500
+      },
+      {
+       "text": "Bank of America, N.A. (\"Bank of America\")",
+       "grounded": true,
+       "start": 1429,
+       "end": 1470
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2010-11-05",
+     "quotes": [
+      {
+       "text": "dated November 5, 2010",
+       "grounded": true,
+       "start": 549,
+       "end": 571
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2011-03-03",
+     "quotes": [
+      {
+       "text": "Addendum Effective Date  March 3, 2011",
+       "grounded": true,
+       "start": 272,
+       "end": 310
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "emeraldhealththerapeuticsinc-06-10-2020-ex-4-5-consulting-agreement-dr-gaetano-m",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 19.916,
+   "cost_usd": 0.000657,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "EMERALD HEALTH NATURALS, INC.; DR. GAETANO MORELLO N.D. INC.",
+     "quotes": [
+      {
+       "text": "EMERALD HEALTH NATURALS, INC.",
+       "grounded": true,
+       "start": 159,
+       "end": 187
+      },
+      {
+       "text": "DR. GAETANO MORELLO N.D. INC.",
+       "grounded": true,
+       "start": 36,
+       "end": 64
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2019-01-10",
+     "quotes": [
+      {
+       "text": "THIS AGREEMENT made effective the 10 day of January 2019",
+       "grounded": true,
+       "start": 67,
+       "end": 123
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "British Columbia, Canada",
+     "quotes": [
+      {
+       "text": "governed by and construed inaccordance with the laws of British Columbia and the federal laws of Canada applicable in British Columbia",
+       "grounded": true,
+       "start": 10863,
+       "end": 10997
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Consent required",
+     "quotes": [
+      {
+       "text": "This Agreement is not assignable by any party to the Agreement without the prior written consent of the other parties.",
+       "grounded": true,
+       "start": 10425,
+       "end": 10542
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "30 days notice",
+     "quotes": [
+      {
+       "text": "The Company may terminate this Agreement and the engagement of the Contractor without Cause at any time on 30 days prior written notice.",
+       "grounded": true,
+       "start": 6090,
+       "end": 6225
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "ebixinc-20010515-10-q-ex-10-3-4049767-ex-10-3-co-branding-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 8.291,
+   "cost_usd": 0.001391,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "About.com, Inc.; ebix.com, Inc.",
+     "quotes": [
+      {
+       "text": "About.com, Inc.",
+       "grounded": true,
+       "start": 167,
+       "end": 181
+      },
+      {
+       "text": "ebix.com, Inc.",
+       "grounded": true,
+       "start": 279,
+       "end": 292
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2001-01-19",
+     "quotes": [
+      {
+       "text": "dated this 19th day of January, 2001",
+       "grounded": true,
+       "start": 88,
+       "end": 124
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2001-01-19",
+     "quotes": [
+      {
+       "text": "dated this 19th day of January, 2001",
+       "grounded": true,
+       "start": 88,
+       "end": 124
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Illinois; New York",
+     "quotes": [
+      {
+       "text": "This Agreement will be governed by the laws of the state where a suit is properly filed under the terms of this paragraph, being either Illinois or New York",
+       "grounded": true,
+       "start": 39378,
+       "end": 39534
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Consent required; affiliate assignment allowed without consent",
+     "quotes": [
+      {
+       "text": "Neither party may assign the Agreement without the written consent of the other party, which consent shall not be unreasonably withheld or delayed, except that either party may assign the Agreement without obtaining the consent of the other party to an affiliate or successor",
+       "grounded": true,
+       "start": 40668,
+       "end": 40943
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "ebix exclusive integrated online insurance provider during term",
+     "quotes": [
+      {
+       "text": "During the Term, ebix shall be the exclusive integrated online insurance provider in the Channels and Guide Sites listed in Section 3.1",
+       "grounded": true,
+       "start": 15569,
+       "end": 15704
+      }
+     ]
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Either party may terminate upon notice (no earlier than specified date)",
+     "quotes": [
+      {
+       "text": "eBix may terminate this Agreement, [**] upon [**] to About; provided, however, that the termination is no earlier than [**] of the Effective Date of this Agreement.",
+       "grounded": true,
+       "start": 33977,
+       "end": 34152
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "gsitechnologyinc-11-16-2009-ex-10-2-intellectual-property-agreement-between-sony",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 5.579,
+   "cost_usd": 0.001644,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "SONY ELECTRONICS INC.; GSI TECHNOLOGY, INC.",
+     "quotes": [
+      {
+       "text": "SONY ELECTRONICS INC.",
+       "grounded": true,
+       "start": 2192,
+       "end": 2212
+      },
+      {
+       "text": "GSI TECHNOLOGY, INC.",
+       "grounded": true,
+       "start": 2110,
+       "end": 2129
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2009-08-28",
+     "quotes": [
+      {
+       "text": "August 28, 2009",
+       "grounded": true,
+       "start": 138,
+       "end": 153
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "California, USA",
+     "quotes": [
+      {
+       "text": "governed by and construed in accordance with the rules and substantive Laws of the State of California, United States of America, without regard to conflicts of law provisions.",
+       "grounded": true,
+       "start": 31389,
+       "end": 31565
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Consent required for assignment",
+     "quotes": [
+      {
+       "text": "will not be assignable or delegable by any Party without the prior written consent of the other Party.",
+       "grounded": true,
+       "start": 28991,
+       "end": 29092
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "No liability",
+     "quotes": [
+      {
+       "text": "NEITHER PARTY SHALL HAVE ANY LIABILITY WHATSOEVER TO THE OTHER PARTY",
+       "grounded": false,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "gpaqacquisitionholdingsinc-20200123-s-4a-ex-10-8-11951679-ex-10-8-service-agreem",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 11.89,
+   "cost_usd": 0.001575,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "HOF Village, LLC; National Football Museum, Inc., d/b/a Pro Football Hall of Fame; Constellation NewEnergy, Inc.",
+     "quotes": [
+      {
+       "text": "HOF Village, LLC",
+       "grounded": true,
+       "start": 428,
+       "end": 444
+      },
+      {
+       "text": "National Football Museum, Inc., d/b/a Pro Football Hall of Fame",
+       "grounded": true,
+       "start": 493,
+       "end": 556
+      },
+      {
+       "text": "Constellation NewEnergy, Inc.",
+       "grounded": true,
+       "start": 636,
+       "end": 664
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2018-12-19",
+     "quotes": [
+      {
+       "text": "as of the 19t h day of December, 2018",
+       "grounded": true,
+       "start": 376,
+       "end": 413
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "2018-12-19",
+     "quotes": [
+      {
+       "text": "shall commence effective as of the date hereof",
+       "grounded": true,
+       "start": 23171,
+       "end": 23217
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2028-12-31",
+     "quotes": [
+      {
+       "text": "shall expire on December 31, 2028",
+       "grounded": true,
+       "start": 23222,
+       "end": 23255
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Ohio",
+     "quotes": [
+      {
+       "text": "This Agreement shall be governed by and construed in accordance with the laws of the State of Ohio",
+       "grounded": true,
+       "start": 42139,
+       "end": 42237
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires prior written consent of the other Party, except HOF Entities may assign as security without consent",
+     "quotes": [
+      {
+       "text": "Neither this Agreement nor any right or obligation hereunder may be assigned or otherwise transferred by either Party without the prior written consent of the other Party",
+       "grounded": true,
+       "start": 40711,
+       "end": 40881
+      },
+      {
+       "text": "each HOF Entity may, upon written notice to Constellation but without a requirement to obtain Constellation's consent, transfer, assign, convey, pledge or encumber, in whole or in part, any and all of its rights under this Agreement as security",
+       "grounded": true,
+       "start": 40907,
+       "end": 41151
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "HOF Entities must buy all electricity and gas exclusively from Constellation during the Term",
+     "quotes": [
+      {
+       "text": "neither of the HOF Entities shall purchase, at any time during the Term, any commodity electricity or gas from any person or entity other than Constellation and its affiliates",
+       "grounded": true,
+       "start": 9095,
+       "end": 9270
+      }
+     ]
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "gridironbionutrientsinc-20171206-8-k-ex-10-1-10972555-ex-10-1-endorsement-agreem",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 24.107,
+   "cost_usd": 0.000466,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "National Football League Alumni - Northern California Chapter; National Football League Alumni, Inc.; Food For Athletes, Inc.; Gridiron BioNutrients™",
+     "quotes": [
+      {
+       "text": "between National Football League Alumni - Northern California Chapter (\"NFLA-NC\"), National Football League Alumni, Inc. (\"NFLA\"), and Food For Athletes, Inc. a corporation organized under the laws of California / Gridiron BioNutrients™, a corporation organized under the laws of Nevada",
+       "grounded": false,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2017-10-30",
+     "quotes": [
+      {
+       "text": "made October 30, 2017",
+       "grounded": true,
+       "start": 80,
+       "end": 101
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2017-11-01",
+     "quotes": [
+      {
+       "text": "commencing on November 1st, 2017",
+       "grounded": true,
+       "start": 1916,
+       "end": 1948
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2020-11-02",
+     "quotes": [
+      {
+       "text": "concluding November 2nd, 2020",
+       "grounded": true,
+       "start": 1953,
+       "end": 1982
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "California",
+     "quotes": [
+      {
+       "text": "governed by, and its provisions enforced in accordance with, the laws of California",
+       "grounded": true,
+       "start": 25810,
+       "end": 25893
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Liability limited to remuneration paid",
+     "quotes": [
+      {
+       "text": "NFLA's liability to Company shall not exceed the remuneration, excluding reimbursement of expenses, actually paid to NFLA by Company.",
+       "grounded": true,
+       "start": 24468,
+       "end": 24600
+      }
+     ]
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Exclusive right to use NFLA marks; sublicensing prohibited without consent",
+     "quotes": [
+      {
+       "text": "Company may utilize only the logo and other trademarks listed on Exhibit A (the \"Licensed Marks\") during the Term and within the Territory solely in connection with advertising and promotional materials that identify Company as a sponsor of the Pro Football Legends, provided that NFLA first approves all such uses in writing.",
+       "grounded": true,
+       "start": 3567,
+       "end": 3892
+      },
+      {
+       "text": "Company will not sublicense pass‑through or otherwise grant to any third parties the rights granted to Company hereunder without the NFLA prior written consent",
+       "grounded": false,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "hc2holdings-inc-05-14-2020-ex-10-1-cooperation-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 7.742,
+   "cost_usd": 0.001422,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "MG Capital Management Ltd.; Percy Rockdale LLC; Rio Royal LLC; HC2 Holdings, Inc.",
+     "quotes": [
+      {
+       "text": "MG Capital Management Ltd.",
+       "grounded": true,
+       "start": 124,
+       "end": 149
+      },
+      {
+       "text": "Percy Rockdale LLC",
+       "grounded": true,
+       "start": 211,
+       "end": 229
+      },
+      {
+       "text": "HC2 Holdings, Inc.",
+       "grounded": true,
+       "start": 433,
+       "end": 450
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2020-05-13",
+     "quotes": [
+      {
+       "text": "dated as of May 13, 2020",
+       "grounded": true,
+       "start": 82,
+       "end": 106
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Delaware",
+     "quotes": [
+      {
+       "text": "THIS AGREEMENT WILL BE GOVERNED IN ALL RESPECTS, INCLUDING VALIDITY, INTERPRETATION AND EFFECT, BY THE LAWS OF THE STATE OF DELAWARE",
+       "grounded": true,
+       "start": 34344,
+       "end": 34476
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Consent required",
+     "quotes": [
+      {
+       "text": "No Party may assign its rights or delegate its obligations under this Agreement, whether by operation of law or otherwise, without the prior written consent of the other Party",
+       "grounded": true,
+       "start": 37621,
+       "end": 37796
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "hfenterprisesinc-20191223-s-1-ex-10-22-11931299-ex-10-22-development-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 21.912,
+   "cost_usd": 0.000996,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Document Security Systems, Inc.; HotApp International Ltd.",
+     "quotes": [
+      {
+       "text": "Document Security Systems, Inc.",
+       "grounded": true,
+       "start": 231,
+       "end": 261
+      },
+      {
+       "text": "HotApp International Ltd.",
+       "grounded": true,
+       "start": 354,
+       "end": 378
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2018-03-01",
+     "quotes": [
+      {
+       "text": "effective as of this 1s t day of March, 2018",
+       "grounded": true,
+       "start": 148,
+       "end": 192
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2018-03-01",
+     "quotes": [
+      {
+       "text": "effective as as of this 1s t day of March, 2018",
+       "grounded": false,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2019-03-01",
+     "quotes": [
+      {
+       "text": "The initial term of this Agreement shall commence on the Effective Date, and shall continue thereafter for a period of twelve (12) months (the \"Initial Term\").",
+       "grounded": true,
+       "start": 2324,
+       "end": 2482
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "State of New York",
+     "quotes": [
+      {
+       "text": "This Agreement shall be governed in accordance with the laws of the State of New York without regard to conflict of laws principles.",
+       "grounded": true,
+       "start": 16616,
+       "end": 16747
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "One‑month automatic renewal",
+     "quotes": [
+      {
+       "text": "The Initial Term shall automatically renew for one-month periods thereafter unless either party provides 30- days advance notice of termination",
+       "grounded": true,
+       "start": 2484,
+       "end": 2627
+      }
+     ]
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires DSS prior written approval",
+     "quotes": [
+      {
+       "text": "Developer may not assign or transfer this Agreement, nor its rights and obligations hereunder, by operation of law or otherwise, to any third party without the prior express written approval of DSS.",
+       "grounded": true,
+       "start": 11137,
+       "end": 11334
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Either party may terminate with 30‑day written notice",
+     "quotes": [
+      {
+       "text": "Either party may terminate this Agreement prior to expiration of the Term: (i) upon thirty (30) days prior written notice",
+       "grounded": true,
+       "start": 2868,
+       "end": 2989
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "icoreconnectinc-10-13-2010-ex-7-1-strategic-alliance-agreement",
+   "error": null,
+   "schema_valid_first_try": false,
+   "latency_s": 13.636,
+   "cost_usd": 0.00112,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "IMedicor, Inc; USA Managed Care Organization (USA MCO) A Texas Corporation",
+     "quotes": [
+      {
+       "text": "IMedicor, Inc",
+       "grounded": true,
+       "start": 130,
+       "end": 143
+      },
+      {
+       "text": "USA Managed Care Organization (USA MCO) A Texas Corporation",
+       "grounded": true,
+       "start": 254,
+       "end": 313
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2010-07-15",
+     "quotes": [
+      {
+       "text": "this 15 th day of July, 2010",
+       "grounded": true,
+       "start": 67,
+       "end": 95
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2010-07-15",
+     "quotes": [
+      {
+       "text": "\"Effective Date\"",
+       "grounded": true,
+       "start": 97,
+       "end": 113
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "State of New York",
+     "quotes": [
+      {
+       "text": "This Agreement shall be governed by the internal laws State of New York.",
+       "grounded": true,
+       "start": 23349,
+       "end": 23420
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Automatic five-year renewal",
+     "quotes": [
+      {
+       "text": "shall be renewed automatically on a five (5) year basis",
+       "grounded": true,
+       "start": 8956,
+       "end": 9011
+      }
+     ]
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires written consent of IMedicor",
+     "quotes": [
+      {
+       "text": "may not be assigned by any act of the USA MCO or by operation of law unless with the written consent of IMedicor.",
+       "grounded": true,
+       "start": 24433,
+       "end": 24545
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Either party may terminate with 90 days written notice",
+     "quotes": [
+      {
+       "text": "Both parties may terminate this Agreement upon ninety (\"90\") days written notice to the other party",
+       "grounded": true,
+       "start": 10039,
+       "end": 10138
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "impcotechnologiesinc-04-15-2003-ex-10-65-joint-venture-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 13.575,
+   "cost_usd": 0.001917,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "IMPCO Technologies Inc.; MINDA INDUSTRIES LIMITED; Mr. Nirmal K. MINDA",
+     "quotes": [
+      {
+       "text": "IMPCO Technologies Inc.",
+       "grounded": true,
+       "start": 183,
+       "end": 205
+      },
+      {
+       "text": "MINDA INDUSTRIES LIMITED",
+       "grounded": true,
+       "start": 634,
+       "end": 658
+      },
+      {
+       "text": "Mr. Nirmal K. MINDA",
+       "grounded": true,
+       "start": 1007,
+       "end": 1026
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2001-05-18",
+     "quotes": [
+      {
+       "text": "the 18th day of May, 2001",
+       "grounded": true,
+       "start": 145,
+       "end": 170
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2001-05-18",
+     "quotes": [
+      {
+       "text": "\"Effective Date\" shall mean the date on which the Parties sign and execute this Agreement .",
+       "grounded": true,
+       "start": 7668,
+       "end": 7757
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "India",
+     "quotes": [
+      {
+       "text": "This Agreement shall be governed by and construed in accordance with the laws of India",
+       "grounded": true,
+       "start": 57854,
+       "end": 57940
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "Consent required",
+     "quotes": [
+      {
+       "text": "Each party hereto agrees not to transfer, sell, pledge, mortgage or make other disposition (whether by way of fixed or floating charge) or encumbrance on its shares in the JVC except as otherwise provided in this Agreement and/or except by consent of the Parties to this Agreement",
+       "grounded": true,
+       "start": 23921,
+       "end": 24201
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "IMPCO prohibited from other JV in territory; MINDA/MIL prohibited from similar JV for 5 years after termination",
+     "quotes": [
+      {
+       "text": "IMPCO expressly agrees that during the existence of this Agreement, IMPCO shall not enter into any other Joint Venture Agreement or Marketing/Distribution Agreement, with any company or person(s) in the Territory",
+       "grounded": true,
+       "start": 36311,
+       "end": 36523
+      }
+     ]
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "ingevitycorp-05-16-2016-ex-10-5-intellectual-property-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 8.567,
+   "cost_usd": 0.001646,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "WestRock Company; Ingevity Corporation",
+     "quotes": [
+      {
+       "text": "WestRock Company",
+       "grounded": true,
+       "start": 150,
+       "end": 166
+      },
+      {
+       "text": "Ingevity Corporation",
+       "grounded": true,
+       "start": 207,
+       "end": 227
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2016-05-14",
+     "quotes": [
+      {
+       "text": "May 14, 2016",
+       "grounded": true,
+       "start": 99,
+       "end": 111
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Parent may terminate for convenience before Effective Time",
+     "quotes": [
+      {
+       "text": "This Agreement may be terminated at any time prior to the Effective Time by Parent, in its sole and absolute discretion, without the approval or consent of any other Person, including SpinCo.",
+       "grounded": false,
+       "start": null,
+       "end": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "kentuckyutilitiesco-03-25-2003-ex-10-65-transportation-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 26.159,
+   "cost_usd": 0.00042,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "TENNESSEE GAS PIPELINE COMPANY; LOUISVILLE GAS AND ELECTRIC COMPANY",
+     "quotes": [
+      {
+       "text": "TENNESSEE GAS PIPELINE COMPANY",
+       "grounded": true,
+       "start": 86,
+       "end": 116
+      },
+      {
+       "text": "LOUISVILLE GAS AND ELECTRIC COMPANY",
+       "grounded": true,
+       "start": 425,
+       "end": 460
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2002-11-01",
+     "quotes": [
+      {
+       "text": "THIS AGREEMENT is made and entered into as of the 1st day of November, 2002",
+       "grounded": true,
+       "start": 232,
+       "end": 307
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2002-11-01",
+     "quotes": [
+      {
+       "text": "This contract shall be effective as of November 1, 2002",
+       "grounded": true,
+       "start": 9344,
+       "end": 9399
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2012-10-31",
+     "quotes": [
+      {
+       "text": "until October 31, 2012",
+       "grounded": true,
+       "start": 9473,
+       "end": 9495
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Texas",
+     "quotes": [
+      {
+       "text": "THE INTERPRETATION AND PERFORMANCE OF THIS CONTRACT SHALL BE IN ACCORDANCE WITH AND CONTROLLED BY THE LAWS OF THE STATE OF TEXAS",
+       "grounded": true,
+       "start": 12293,
+       "end": 12421
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment permitted without consent; Shipper restricted from assigning except as permitted",
+     "quotes": [
+      {
+       "text": "Either Party may assign or pledge this Agreement and all rights and obligations hereunder under the provisions of any mortgage, deed of trust, indenture, or other instrument which it has executed or may execute hereafter as security for indebtedness. Either Party may, without relieving itself of its obligation under this Agreement, assignment any of its rights hereunder to a company with which it is affiliated. Otherwise, Shipper shall not assign this Agreement or any of its rights hereunder, except in accord with Article III, Section 11 of the General Terms and Conditions of Transporter's FERC Gas Tariff.",
+       "grounded": true,
+       "start": 11370,
+       "end": 11982
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "Shipper may terminate without cause by notice as specified",
+     "quotes": [
+      {
+       "text": "Shipper must notify Transporter on or before October 31, 2006 of its intent to terminate the attached service agreement. Such termination shall become effective as of November 1, 2007.",
+       "grounded": true,
+       "start": 15081,
+       "end": 15264
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "looksmartltd-07-20-2012-ex-99-d-i-sponsorship-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 6.592,
+   "cost_usd": 0.000862,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "PEEK Investments LLC; Platinum Partners Value Arbitrage Fund L.P.; Snowy August Fund I LP",
+     "quotes": [
+      {
+       "text": "PEEK Investments LLC",
+       "grounded": true,
+       "start": 165,
+       "end": 185
+      },
+      {
+       "text": "Platinum Partners Value Arbitrage Fund L.P.",
+       "grounded": true,
+       "start": 25510,
+       "end": 25552
+      },
+      {
+       "text": "Snowy August Fund I LP",
+       "grounded": true,
+       "start": 25777,
+       "end": 25799
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2012-07-16",
+     "quotes": [
+      {
+       "text": "Date: July 16, 2012",
+       "grounded": true,
+       "start": 25379,
+       "end": 25398
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2012-07-16",
+     "quotes": [
+      {
+       "text": "Date: July 16, 2012",
+       "grounded": true,
+       "start": 25379,
+       "end": 25398
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "State of New York",
+     "quotes": [
+      {
+       "text": "This Agreement shall be governed by and construed in accordance with, the laws of the State of New York applicable to contracts executed in and to be performed in that State.",
+       "grounded": true,
+       "start": 19880,
+       "end": 20054
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires prior written consent of all other parties",
+     "quotes": [
+      {
+       "text": "This Agreement may not be assigned by any party or by operation of law or otherwise without the prior written consent of each of the other parties.",
+       "grounded": true,
+       "start": 23251,
+       "end": 23398
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "mphasetechnologiesinc-20030911-10-k-ex-10-15-1560667-ex-10-15-co-branding-agreem",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 7.618,
+   "cost_usd": 0.001524,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Lucent Technologies Inc.; mPhase Technologies Inc.",
+     "quotes": [
+      {
+       "text": "Lucent Technologies Inc.",
+       "grounded": true,
+       "start": 106,
+       "end": 129
+      },
+      {
+       "text": "mPhase Technologies Inc.",
+       "grounded": true,
+       "start": 261,
+       "end": 284
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2003-01-21",
+     "quotes": [
+      {
+       "text": "this 21st day of January 2003",
+       "grounded": true,
+       "start": 61,
+       "end": 90
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "2003-01-21",
+     "quotes": [
+      {
+       "text": "The Term of this Agreement will commence on the date above",
+       "grounded": true,
+       "start": 4213,
+       "end": 4271
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2004-01-21",
+     "quotes": [
+      {
+       "text": "shall continue for a term of one (1) year",
+       "grounded": true,
+       "start": 4277,
+       "end": 4327
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "State of New York",
+     "quotes": [
+      {
+       "text": "governed by the laws of the State of New York",
+       "grounded": true,
+       "start": 5428,
+       "end": 5473
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "One‑year renewal upon written consent of Lucent each year",
+     "quotes": [
+      {
+       "text": "mPhase shall have the right to annually renew this agreement for a period of one year upon each annual expiration with the written consent of Lucent",
+       "grounded": true,
+       "start": 4329,
+       "end": 4495
+      }
+     ]
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment by mPhase requires prior written consent of Lucent",
+     "quotes": [
+      {
+       "text": "This Agreement shall not be assigned by mPhase without the prior written consent of Lucent",
+       "grounded": true,
+       "start": 5238,
+       "end": 5337
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": "",
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Either party may terminate with 30 days written notice",
+     "quotes": [
+      {
+       "text": "Either party wishing to terminate the Agreement must give written notice to the other party at least thirty (30) days prior to the desired date of termination",
+       "grounded": true,
+       "start": 4564,
+       "end": 4740
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "onemainholdings-inc-02-20-2020-ex-99-d-joint-filing-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 2.711,
+   "cost_usd": 0.000647,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "OneMain Holdings, Inc.; UNIFORM INVESTCO LP; Värde Partners, Inc.",
+     "quotes": [
+      {
+       "text": "OneMain Holdings, Inc.",
+       "grounded": true,
+       "start": 34,
+       "end": 55
+      },
+      {
+       "text": "UNIFORM INVESTCO LP",
+       "grounded": true,
+       "start": 738,
+       "end": 757
+      },
+      {
+       "text": "Värde Partners, Inc.",
+       "grounded": true,
+       "start": 812,
+       "end": 831
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2020-02-20",
+     "quotes": [
+      {
+       "text": "as of February 20, 2020",
+       "grounded": true,
+       "start": 713,
+       "end": 736
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "playahotels-resortsnv-03-14-2017-ex-10-22-strategic-alliance-agreement-hyatt-ziv",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 9.93,
+   "cost_usd": 0.000411,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Hyatt Franchising Latin America, L.L.C.; Playa Hotels & Resorts, B.V.",
+     "quotes": [
+      {
+       "text": "by and between Hyatt Franchising Latin America, L.L.C., a limited liability company organized and existing under the laws of the State of Delaware (U.S.A.) ... and Playa Hotels & Resorts, B.V., a private limited liability company organized and existing under the laws of the Netherlands",
+       "grounded": false,
+       "start": null,
+       "end": null
+      },
+      {
+       "text": "HYATT FRANCHISING LATIN AMERICA, L.L.C.",
+       "grounded": true,
+       "start": 206,
+       "end": 244
+      },
+      {
+       "text": "PLAYA HOTELS & RESORTS B.V.",
+       "grounded": true,
+       "start": 22066,
+       "end": 22092
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2016-12-14",
+     "quotes": [
+      {
+       "text": "as of December 14, 2016",
+       "grounded": true,
+       "start": 143,
+       "end": 166
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2016-12-14",
+     "quotes": [
+      {
+       "text": "as of December 14, 2016 (the \"Effective Date\")",
+       "grounded": true,
+       "start": 143,
+       "end": 189
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Illinois, USA",
+     "quotes": [
+      {
+       "text": "this Agreement ... will be governed by the laws of the State of Illinois (U.S.A.), without regard to its conflict of laws rules",
+       "grounded": false,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "Assignment prohibited without consent; requires compliance with agreement provisions",
+     "quotes": [
+      {
+       "text": "no assignment, transfer, pledge, mortgage or lease by or through either Party in violation of the provisions of this Agreement shall vest any rights in the assignee, transferee, mortgagee, pledgee, or lessee",
+       "grounded": true,
+       "start": 18599,
+       "end": 18806
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "precigen-inc-01-22-2020-ex-99-1-joint-filing-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 2.998,
+   "cost_usd": 0.000292,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "ARES TRADING SA; MERCK SERONO SA, COINSINS, SWITZERLAND, AN AFFILIATE OF MERCK KGAA, DARMSTADT, GERMANY; MERCK KGAA, DARMSTADT, GERMANY",
+     "quotes": [
+      {
+       "text": "ARES TRADING SA",
+       "grounded": true,
+       "start": 346,
+       "end": 361
+      },
+      {
+       "text": "MERCK SERONO SA, COINSINS, SWITZERLAND, AN AFFILIATE OF MERCK KGAA, DARMSTADT, GERMANY",
+       "grounded": true,
+       "start": 492,
+       "end": 578
+      },
+      {
+       "text": "MERCK KGAA, DARMSTADT, GERMANY",
+       "grounded": true,
+       "start": 548,
+       "end": 578
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "2019-01-07",
+     "quotes": [
+      {
+       "text": "January 7, 2019",
+       "grounded": true,
+       "start": 330,
+       "end": 345
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "primeenergyresourcescorp-04-02-2007-ex-10-28-completion-and-liquidity-maintenanc",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 3.014,
+   "cost_usd": 0.000345,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "PRIMEEVERG'CORPORATION; GUARANTY BANK, FSB; PRIME OFFSHORE L.L.C.",
+     "quotes": [
+      {
+       "text": "PRIMEEVERG'CORPORATION",
+       "grounded": false,
+       "start": null,
+       "end": null
+      },
+      {
+       "text": "GUARANTY BANK, FSB",
+       "grounded": true,
+       "start": 233,
+       "end": 251
+      },
+      {
+       "text": "PRIME OFFSHORE L.L.C.",
+       "grounded": true,
+       "start": 4825,
+       "end": 4845
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2006-06-29",
+     "quotes": [
+      {
+       "text": "effective as of  June 29, 2006",
+       "grounded": true,
+       "start": 160,
+       "end": 190
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2006-06-29",
+     "quotes": [
+      {
+       "text": "effective as of  June 29, 2006",
+       "grounded": true,
+       "start": 160,
+       "end": 190
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Texas",
+     "quotes": [
+      {
+       "text": "governed by the laws ofthe State ofTexas",
+       "grounded": true,
+       "start": 4493,
+       "end": 4533
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "pcquotecominc-19990721-s-1a-ex-10-11-6377149-ex-10-11-co-branding-agreement1",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 5.112,
+   "cost_usd": 0.001242,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "PC QUOTE, INC.; AB Wately, Inc.",
+     "quotes": [
+      {
+       "text": "PC QUOTE, INC.",
+       "grounded": true,
+       "start": 563,
+       "end": 576
+      },
+      {
+       "text": "AB Wately, Inc.",
+       "grounded": true,
+       "start": 729,
+       "end": 743
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1996-10-11",
+     "quotes": [
+      {
+       "text": "Date:   10-11-96",
+       "grounded": true,
+       "start": 19237,
+       "end": 19253
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1996-10-11",
+     "quotes": [
+      {
+       "text": "This agreement is made effective   Oct. 11, 1996",
+       "grounded": true,
+       "start": 499,
+       "end": 547
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Illinois",
+     "quotes": [
+      {
+       "text": "This Agreement shall be interpreted, construed and enforced in all respects in accordance with the laws of the State of Illinois",
+       "grounded": true,
+       "start": 14946,
+       "end": 15074
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires prior written consent of PCQ",
+     "quotes": [
+      {
+       "text": "This Agreement or any rights or obligations granted hereunder may not be assigned by ABW without the prior written consent of PCQ.",
+       "grounded": true,
+       "start": 14780,
+       "end": 14909
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Liability limited to total charges paid by ABW in the most recent 12 months",
+     "quotes": [
+      {
+       "text": "LIABILITY ... SHALL BE LIMITED TO GENERAL MONEY DAMAGES IN AN AMOUNT NOT TO EXCEED THE TOTAL CHARGES PAID BY ABW FOR THE SERVICES DURING THE MOST RECENT TWELVE (12) MONTHS OF THE AGREEMENT.",
+       "grounded": false,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "Either party may terminate by certified mail notice, effective last day of the anniversary month",
+     "quotes": [
+      {
+       "text": "Notice expressing a desire to terminate this Agreement will be sent by certified mail to the address indicated above.  Said termination will be effective as of the last day of the month in which this anniversary occurs.",
+       "grounded": true,
+       "start": 4078,
+       "end": 4296
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "contract_id": "pcquotecominc-19990721-s-1a-ex-10-11-6377149-ex-10-11-co-branding-agreement2",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 11.951,
+   "cost_usd": 0.000227,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "PC Quote, Inc.; A.B. Watley, Inc.",
+     "quotes": [
+      {
+       "text": "PC Quote, Inc.",
+       "grounded": true,
+       "start": 200,
+       "end": 213
+      },
+      {
+       "text": "A.B. Watley, Inc.",
+       "grounded": true,
+       "start": 254,
+       "end": 270
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1996-12-09",
+     "quotes": [
+      {
+       "text": "December 9, 1996",
+       "grounded": true,
+       "start": 168,
+       "end": 184
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1996-12-09",
+     "quotes": [
+      {
+       "text": "December 9, 1996",
+       "grounded": true,
+       "start": 168,
+       "end": 184
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "photronicsinc-20171219-10-qa-ex-10-28-10982650-ex-10-28-outsourcing-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 11.53,
+   "cost_usd": 0.00046,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Photronics, Inc.; Dai Nippon Printing Co., Ltd.; Photronics DNP Photomask Corporation; Xiamen American Japan Photronics Mask Co., Ltd.",
+     "quotes": [
+      {
+       "text": "Photronics, Inc., a Connecticut corporation with its principal place of business at 15 Secor Road, Brookfield, Connecticut, U.S.A (\"Photronics\")",
+       "grounded": true,
+       "start": 178,
+       "end": 322
+      },
+      {
+       "text": "Dai Nippon Printing Co., Ltd., a Japanese corporation with its principal place of business at 1-1, Ichigaya Kagacho 1-chome, Shinjuku-ku, Tokyo, Japan (\"DNP\")",
+       "grounded": true,
+       "start": 325,
+       "end": 483
+      },
+      {
+       "text": "Photronics DNP Photomask Corporation, a company limited by shares organized and formed under the Company Act of the Republic of China with its principal place of business at 4f, #2, Li-Hsin Road, Science Park, Hsinchu, Taiwan, ROC (\"PDMC\")",
+       "grounded": true,
+       "start": 486,
+       "end": 725
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2017-05-16",
+     "quotes": [
+      {
+       "text": "as of the 16t h day of May, 2017",
+       "grounded": true,
+       "start": 130,
+       "end": 162
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Liability capped at amounts paid in the prior 12 months",
+     "quotes": [
+      {
+       "text": "IN NO EVENT SHALL A PARTY'S CUMULATIVE LIABILITY ... EXCEED THE AMOUNTS ACTUALLY PAID, PAYABLE, RECEIVED OR RECEIVABLE BY SUCH PARTY FOR THE PRODUCTS CONCERNED THEREWITH ... DURING THE TWELVE (12) MONTHS PRIOR TO THE OCCURRENCE OF THE INITIAL EVENT",
+       "grounded": false,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "Exclusive distribution mechanism",
+     "quotes": [
+      {
+       "text": "The Parties hereby agree and confirm the exclusive distribution mechanism set forth in Section 10.1 hereof.",
+       "grounded": true,
+       "start": 2365,
+       "end": 2471
+      }
+     ]
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "quaker-chemical-corporation-non-competition-and-non-solicitation-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 5.768,
+   "cost_usd": 0.000933,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Quaker Chemical Corporation; Gulf Houghton Lubricants Ltd.; Gulf Oil International Limited; GOCL Corporation Limited; Gulf Oil Lubricants India, Ltd",
+     "quotes": [
+      {
+       "text": "Quaker Chemical Corporation",
+       "grounded": true,
+       "start": 220,
+       "end": 247
+      },
+      {
+       "text": "Gulf Houghton Lubricants Ltd.",
+       "grounded": true,
+       "start": 287,
+       "end": 315
+      },
+      {
+       "text": "GOCL Corporation Limited",
+       "grounded": true,
+       "start": 487,
+       "end": 511
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2019-08-01",
+     "quotes": [
+      {
+       "text": "August 1, 2019",
+       "grounded": true,
+       "start": 162,
+       "end": 176
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2019-08-01",
+     "quotes": [
+      {
+       "text": "dated as of August 1, 2019 (the \"Effective Date\")",
+       "grounded": true,
+       "start": 150,
+       "end": 199
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Pennsylvania",
+     "quotes": [
+      {
+       "text": "THIS AGREEMENT SHALL BE GOVERNED BY AND CONSTRUED IN ACCORDANCE WITH THE INTERNAL LAWS OF THE COMMONWEALTH OF PENNSYLVANIA",
+       "grounded": true,
+       "start": 13379,
+       "end": 13501
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires prior written consent of the other party",
+     "quotes": [
+      {
+       "text": "This Agreement shall not be assignable or otherwise transferable by any party without the prior written consent of the other party",
+       "grounded": true,
+       "start": 12993,
+       "end": 13123
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "rmrgroupinc-01-22-2020-ex-99-1-joint-filing-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 4.791,
+   "cost_usd": 0.00075,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "ABP TRUST; The RMR Group Inc.",
+     "quotes": [
+      {
+       "text": "The RMR Group Inc.",
+       "grounded": true,
+       "start": 172,
+       "end": 189
+      },
+      {
+       "text": "ABP TRUST",
+       "grounded": true,
+       "start": 513,
+       "end": 522
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2020-01-22",
+     "quotes": [
+      {
+       "text": "January 22, 2020",
+       "grounded": true,
+       "start": 489,
+       "end": 505
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "spienergyco-ltd-07-10-2014-ex-10-cooperation-agreement-of-50mwp-photovoltaic-gri",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 3.14,
+   "cost_usd": 0.000536,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "People's Government of Fenyi County; Xinyu Xinwei New Energy Co., Ltd.",
+     "quotes": [
+      {
+       "text": "People's Government of Fenyi County",
+       "grounded": true,
+       "start": 139,
+       "end": 174
+      },
+      {
+       "text": "Xinyu Xinwei New Energy Co., Ltd.",
+       "grounded": true,
+       "start": 184,
+       "end": 216
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2014-06-25",
+     "quotes": [
+      {
+       "text": "June 25, 2014",
+       "grounded": true,
+       "start": 2709,
+       "end": 2722
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "scansourceinc-20190509-10-q-ex-10-2-11661422-ex-10-2-distributor-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 6.317,
+   "cost_usd": 0.001233,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Zebra Technologies International, LLC; Zebra Technologies do Brasil - Comércio de Produtos de Informåtica Ltda.; Xplore Technologies Corporation of America; ScanSource, Inc.; ScanSource Latin America, Inc.; ScanSource Brazil Distribuidora de Technologias, Ltda.; SCANSOURCE DE MEXICO S. DE R.L. DE C.V.",
+     "quotes": [
+      {
+       "text": "Zebra Technologies International, LLC",
+       "grounded": true,
+       "start": 534,
+       "end": 571
+      },
+      {
+       "text": "Zebra Technologies do Brasil - Comércio de Produtos de Informåtica Ltda.",
+       "grounded": true,
+       "start": 643,
+       "end": 714
+      },
+      {
+       "text": "Xplore Technologies Corporation of America",
+       "grounded": true,
+       "start": 900,
+       "end": 942
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2019-02-04",
+     "quotes": [
+      {
+       "text": "4th day of February 2019",
+       "grounded": true,
+       "start": 459,
+       "end": 483
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2019-02-04",
+     "quotes": [
+      {
+       "text": "4th day of February 2019",
+       "grounded": true,
+       "start": 459,
+       "end": 483
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "teardropgolfco-10-23-1996-ex-10-12-endorsement-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 9.996,
+   "cost_usd": 0.000982,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Teardrop Putter Corporation; Consolidated Artists Inc.",
+     "quotes": [
+      {
+       "text": "Teardrop Putter Corporation having its  principal office at 207 WatersEdge, Shelter Cove, Hilton Head Island, South  Carolina 29928 (hereinafter referred to as \"TPC\")",
+       "grounded": true,
+       "start": 184,
+       "end": 350
+      },
+      {
+       "text": "Consolidated Artists  Inc., Sommerville House, Phillips Street, St. Helier, Jersey JE1 1DE, Channel  Islands, British Isles (hereinafter referred to as \"Consolidated Artists\")",
+       "grounded": true,
+       "start": 356,
+       "end": 531
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1996-01-01",
+     "quotes": [
+      {
+       "text": "This Endorsement Agreement is made and entered into this first (1st)  day of January, 1996",
+       "grounded": true,
+       "start": 77,
+       "end": 167
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1996-01-01",
+     "quotes": [
+      {
+       "text": "The term of this Agreement shall commence January 1, 1996",
+       "grounded": true,
+       "start": 18163,
+       "end": 18220
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "1998-12-31",
+     "quotes": [
+      {
+       "text": "and shall continue for a period of three (3) years, concluding December 31, 1998.",
+       "grounded": true,
+       "start": 18222,
+       "end": 18302
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Commonwealth of Virginia",
+     "quotes": [
+      {
+       "text": "This Agreement shall be governed by and construed in accordance with the laws of the Commonwealth of Virginia",
+       "grounded": true,
+       "start": 23010,
+       "end": 23119
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Consent required",
+     "quotes": [
+      {
+       "text": "Neither TPC nor Consolidated Artists shall have any right to grant sublicenses hereunder or to otherwise assign, transfer, alienate, encumber or hypothecate any of its rights or obligations hereunder without the express prior written consent of the other party, except that Consolidated Artists shall have the right to assign the financial benefits hereof and TPC hereby consents to such assignment.",
+       "grounded": false,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Exclusive endorsement rights granted to TPC",
+     "quotes": [
+      {
+       "text": "Subject to the terms and conditions set forth herein, Consolidated Artists grants to TPC the exclusive right and license, within the Contract Territory and during the Contract Period, to use the Ogle Endorsement in connection with the manufacture, distribution, advertisement, promotion and sale of the Endorsed Product.",
+       "grounded": true,
+       "start": 3492,
+       "end": 3811
+      }
+     ]
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "thriventvariableinsuranceaccountb-20190701-n-6-ex-99-d-iv-11720968-ex-99-d-iv-en",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 9.154,
+   "cost_usd": 0.00026,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2019-07-01",
+     "quotes": [
+      {
+       "text": "Effective Date: July 1, 2019",
+       "grounded": true,
+       "start": 43,
+       "end": 71
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment allowed per bylaws; no consent required",
+     "quotes": [
+      {
+       "text": "You may transfer ownership of this contract in accordance with our bylaws. Society membership rights and privileges cannot be transferred or assigned.",
+       "grounded": true,
+       "start": 3941,
+       "end": 4090
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "usasyntheticfuelcorp-10-21-2010-ex-10-10-strategic-alliance-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 12.132,
+   "cost_usd": 0.002492,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "fp_fn",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "OXBOW CARBON & MINERALS LLC; GLOBAL ENERGY, INC.",
+     "quotes": [
+      {
+       "text": "OXBOW CARBON & MINERALS LLC, a Delaware limited liability company having a principal office address at 1601 Forum Place, Suite 1400, West Palm Beach, Florida 33401 (\"Oxbow\")",
+       "grounded": true,
+       "start": 165,
+       "end": 338
+      },
+      {
+       "text": "GLOBAL ENERGY, INC., an Ohio corporation having a principal office address at 312 Walnut Street, Suite 2650, Cincinnati, Ohio 45202 (\"Global Energy\")",
+       "grounded": true,
+       "start": 343,
+       "end": 492
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2006-12-21",
+     "quotes": [
+      {
+       "text": "made as of December 21, 2006",
+       "grounded": true,
+       "start": 123,
+       "end": 151
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "2006-12-21",
+     "quotes": [
+      {
+       "text": "made as of December 21, 2006",
+       "grounded": true,
+       "start": 123,
+       "end": 151
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "New York",
+     "quotes": [
+      {
+       "text": "This Agreement, and the rights and obligations of the Parties hereunder, shall be subject to, and construed in accordance with, the laws of the State of New York.",
+       "grounded": true,
+       "start": 51461,
+       "end": 51622
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "5‑year automatic renewal",
+     "quotes": [
+      {
+       "text": "This Agreement shall be for an initial term of five (5) years, and unless earlier terminated in accordance with this Agreement, shall automatically renew for an additional term of five (5) years thereafter.",
+       "grounded": true,
+       "start": 35787,
+       "end": 35992
+      }
+     ]
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "fp",
+     "gold_present": false,
+     "predicted_present": true,
+     "value": "Assignment of Shares requires consent; not permitted otherwise",
+     "quotes": [
+      {
+       "text": "which would ... assignment or transfer of (or encumbrance not permitted hereunder upon) any of the Shares",
+       "grounded": false,
+       "start": null,
+       "end": null
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Mutual exclusive dealing commitment",
+     "quotes": [
+      {
+       "text": "Each Party agrees that it will not circumvent or attempt to circumvent the other by contacting or participating with any third party with respect to, or otherwise attempting to consummate, the transactions contemplated by this Agreement, except in participation with each other.",
+       "grounded": true,
+       "start": 34234,
+       "end": 34511
+      }
+     ]
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "waste2energyholdings-inc-06-03-2010-ex-10-2-strategic-alliance-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 6.889,
+   "cost_usd": 0.001617,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "SHBV (HONG KONG) LTD; WASTE2ENERGY GROUP HOLDINGS PLC",
+     "quotes": [
+      {
+       "text": "SHBV (HONG KONG) LTD",
+       "grounded": true,
+       "start": 16,
+       "end": 36
+      },
+      {
+       "text": "WASTE2ENERGY GROUP HOLDINGS PLC",
+       "grounded": true,
+       "start": 50,
+       "end": 81
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2010-05-19",
+     "quotes": [
+      {
+       "text": "19 DAY OF MAY , 2010",
+       "grounded": true,
+       "start": 164,
+       "end": 185
+      }
+     ]
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2010-05-19",
+     "quotes": [
+      {
+       "text": "Commencement Date means the date of this Agreement",
+       "grounded": true,
+       "start": 2374,
+       "end": 2424
+      }
+     ]
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "2020-05-19",
+     "quotes": [
+      {
+       "text": "shall continue for a term of ten (10) years",
+       "grounded": true,
+       "start": 7464,
+       "end": 7507
+      }
+     ]
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "English law",
+     "quotes": [
+      {
+       "text": "This Agreement is governed by English law.",
+       "grounded": true,
+       "start": 39914,
+       "end": 39955
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  },
+  {
+   "contract_id": "webhelpcominc-03-22-2000-ex-10-8-hosting-agreement",
+   "error": null,
+   "schema_valid_first_try": true,
+   "latency_s": 9.772,
+   "cost_usd": 0.000367,
+   "fields": [
+    {
+     "field": "parties",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "eGain Communications Corporation; Eliance Corporation",
+     "quotes": [
+      {
+       "text": "eGain Communications Corporation (\"eGain\")",
+       "grounded": true,
+       "start": 191,
+       "end": 233
+      },
+      {
+       "text": "Eliance Corporation (\"Customer\")",
+       "grounded": true,
+       "start": 238,
+       "end": 270
+      }
+     ]
+    },
+    {
+     "field": "agreement_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "effective_date",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "expiration_date",
+     "outcome": "fn",
+     "gold_present": true,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "governing_law",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "State of California",
+     "quotes": [
+      {
+       "text": "This Agreement shall be governed by and construed in accordance with the laws of the State of California exclusive of its conflict of laws principles.",
+       "grounded": true,
+       "start": 17241,
+       "end": 17390
+      }
+     ]
+    },
+    {
+     "field": "renewal_term",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Automatic one‑year renewals, terminable with 30‑day notice",
+     "quotes": [
+      {
+       "text": "thereafter shall renew automatically for successive one (1) year periods unless either party gives the other party at least thirty (30) days prior written notice of its intent not to renew the Agreement.",
+       "grounded": true,
+       "start": 14463,
+       "end": 14665
+      }
+     ]
+    },
+    {
+     "field": "anti_assignment",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Assignment requires prior written consent, except for merger/acquisition",
+     "quotes": [
+      {
+       "text": "Neither party may assign or otherwise transfer its rights and/or obligations under this Agreement without the prior written consent of the other party.",
+       "grounded": true,
+       "start": 18255,
+       "end": 18405
+      },
+      {
+       "text": "Notwithstanding the foregoing, no consent shall be required for an assignment of this Agreement made pursuant to a merger, consolidation, or the acquisition of all or substantially all of the business and assets of a party.",
+       "grounded": true,
+       "start": 18407,
+       "end": 18629
+      }
+     ]
+    },
+    {
+     "field": "cap_on_liability",
+     "outcome": "tp",
+     "gold_present": true,
+     "predicted_present": true,
+     "value": "Liability capped at amount equal to price paid for services",
+     "quotes": [
+      {
+       "text": "eGain's entire liability under this Agreement for any damages from any cause whatsoever, regardless of form or action, whether in contract, negligence or otherwise, shall in no event exceed an amount equal to the price paid for the Services out of which the claim arose.",
+       "grounded": true,
+       "start": 11444,
+       "end": 11713
+      }
+     ]
+    },
+    {
+     "field": "exclusivity",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    },
+    {
+     "field": "termination_for_convenience",
+     "outcome": "tn",
+     "gold_present": false,
+     "predicted_present": false,
+     "value": null,
+     "quotes": []
+    }
+   ]
+  }
+ ],
+ "overall": {
+  "tp": 154,
+  "fp": 52,
+  "fn": 68,
+  "tn": 164,
+  "precision": 0.7476,
+  "recall": 0.6937,
+  "f1": 0.7196
+ },
+ "cost_per_document_usd": 0.000911,
+ "latency_p95_s": 26.159,
+ "gold_set_version": "cuad-test-40-v1",
+ "fields": [
+  {
+   "key": "parties",
+   "label": "Parties",
+   "kind": "entity",
+   "tp": 32,
+   "fp": 7,
+   "fn": 8,
+   "tn": 0,
+   "precision": 0.8205,
+   "recall": 0.8,
+   "f1": 0.8101
+  },
+  {
+   "key": "agreement_date",
+   "label": "Agreement Date",
+   "kind": "entity",
+   "tp": 26,
+   "fp": 10,
+   "fn": 12,
+   "tn": 1,
+   "precision": 0.7222,
+   "recall": 0.6842,
+   "f1": 0.7027
+  },
+  {
+   "key": "effective_date",
+   "label": "Effective Date",
+   "kind": "entity",
+   "tp": 11,
+   "fp": 15,
+   "fn": 13,
+   "tn": 13,
+   "precision": 0.4231,
+   "recall": 0.4583,
+   "f1": 0.44
+  },
+  {
+   "key": "expiration_date",
+   "label": "Expiration Date",
+   "kind": "entity",
+   "tp": 10,
+   "fp": 2,
+   "fn": 16,
+   "tn": 13,
+   "precision": 0.8333,
+   "recall": 0.3846,
+   "f1": 0.5263
+  },
+  {
+   "key": "governing_law",
+   "label": "Governing Law",
+   "kind": "clause",
+   "tp": 27,
+   "fp": 1,
+   "fn": 2,
+   "tn": 11,
+   "precision": 0.9643,
+   "recall": 0.931,
+   "f1": 0.9474
+  },
+  {
+   "key": "renewal_term",
+   "label": "Renewal Term",
+   "kind": "clause",
+   "tp": 9,
+   "fp": 0,
+   "fn": 0,
+   "tn": 31,
+   "precision": 1.0,
+   "recall": 1.0,
+   "f1": 1.0
+  },
+  {
+   "key": "anti_assignment",
+   "label": "Anti-Assignment",
+   "kind": "clause",
+   "tp": 21,
+   "fp": 6,
+   "fn": 4,
+   "tn": 12,
+   "precision": 0.7778,
+   "recall": 0.84,
+   "f1": 0.8077
+  },
+  {
+   "key": "cap_on_liability",
+   "label": "Cap On Liability",
+   "kind": "clause",
+   "tp": 2,
+   "fp": 3,
+   "fn": 9,
+   "tn": 28,
+   "precision": 0.4,
+   "recall": 0.1818,
+   "f1": 0.25
+  },
+  {
+   "key": "exclusivity",
+   "label": "Exclusivity",
+   "kind": "clause",
+   "tp": 7,
+   "fp": 4,
+   "fn": 3,
+   "tn": 28,
+   "precision": 0.6364,
+   "recall": 0.7,
+   "f1": 0.6667
+  },
+  {
+   "key": "termination_for_convenience",
+   "label": "Termination For Convenience",
+   "kind": "clause",
+   "tp": 9,
+   "fp": 4,
+   "fn": 1,
+   "tn": 27,
+   "precision": 0.6923,
+   "recall": 0.9,
+   "f1": 0.7826
+  }
+ ],
+ "health": {
+  "documents": 40,
+  "errors": 0,
+  "error_rate": 0.0,
+  "schema_valid_first_try_rate": 0.975,
+  "quotes_total": 260,
+  "quotes_ungrounded": 12,
+  "ungrounded_quote_rate": 0.0462,
+  "cost_usd_total": 0.036443,
+  "cost_per_document_usd": 0.000911,
+  "latency_p50_s": 9.193,
+  "latency_p95_s": 26.159
+ }
+}

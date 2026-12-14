@@ -11,9 +11,9 @@ P01      := 01-document-intelligence
 SITE_DIR ?= ../sreklaoui.github.io
 WEB_PORT ?= 8000
 API_PORT ?= 8765
-MODEL    ?= google/gemini-2.5-flash
+MODEL    ?= openai/gpt-oss-120b
 
-.PHONY: help env up down restart logs ps status open dev api web test lint eval eval-llm clean
+.PHONY: help env page-data page-publish up down restart logs ps status open dev api web test lint eval eval-llm clean
 
 help: ## List the targets
 	@grep -hE '^[a-zA-Z0-9_-]+:.*?## ' $(MAKEFILE_LIST) | \
@@ -23,11 +23,24 @@ env: ## Create .env from .env.example (keeps an existing one)
 	@test -f .env || { cp .env.example .env && echo "Created .env — set OPENROUTER_API_KEY for live runs"; }
 	@test -d $(SITE_DIR) || echo "Warning: website repo not found at $(SITE_DIR) (set SITE_DIR)"
 
+# ---- Project 01's page (lives in $(P01)/site until it is published) ------
+
+PAGE_DIR := $(P01)/site
+SITE_PAGE := $(SITE_DIR)/portfolio/document-intelligence
+
+page-data: ## Copy runs and the gold set into the page's data/ folder
+	cd $(P01) && python3 scripts/export_site_data.py site/data
+
+page-publish: page-data ## Copy the page into the website repo (then commit it there)
+	mkdir -p $(SITE_PAGE) && cp -r $(PAGE_DIR)/. $(SITE_PAGE)/
+	@echo "Copied to $(SITE_PAGE) — review and commit in the website repo"
+
 # ---- Docker: the whole stack ----------------------------------------------
 
-up: env ## Build and start web + API in the background
+up: env page-data ## Build and start web + API in the background
+	@mkdir -p $(SITE_PAGE)  # mount point for the page; empty, so git ignores it
 	$(COMPOSE) up --build -d
-	@echo "web: http://localhost:$(WEB_PORT)/portfolio/"
+	@echo "page: http://localhost:$(WEB_PORT)/portfolio/document-intelligence/"
 	@echo "api: http://localhost:$(API_PORT)/api/status"
 
 down: ## Stop the stack
@@ -73,11 +86,19 @@ test: ## Run project 01's tests
 lint: ## Ruff + import contracts for project 01
 	cd $(P01) && uv run ruff check src tests && uv run lint-imports
 
-eval: ## Keyword baseline over the gold set
-	cd $(P01) && uv run python -m contract_extraction
+# Batch evals run inside the API image, so they need Docker but not uv. The report lands in
+# $(P01)/results (owned by you, not root) and is copied to the page right after.
+EVAL_RUN = $(COMPOSE) run --rm --build --no-deps --user $$(id -u):$$(id -g) \
+	-v $(CURDIR)/$(P01)/results:/app/results api-01 /app/.venv/bin/python -m contract_extraction
 
-eval-llm: ## LLM run over the gold set (MODEL=..., needs OPENROUTER_API_KEY in .env)
-	cd $(P01) && uv run python -m contract_extraction --extractor llm --model $(MODEL)
+eval: env ## Keyword baseline over all 40 contracts, then refresh the page
+	$(EVAL_RUN)
+	@$(MAKE) --no-print-directory page-data
+
+eval-llm: env ## Model over all 40 contracts (MODEL=..., default gpt-oss-120b), then refresh the page
+	@grep -qE '^OPENROUTER_API_KEY=.+' .env || { echo "Set OPENROUTER_API_KEY in .env first"; exit 1; }
+	$(EVAL_RUN) --extractor llm --model $(MODEL)
+	@$(MAKE) --no-print-directory page-data
 
 clean: ## Stop the stack and remove its images
 	$(COMPOSE) down --rmi local
