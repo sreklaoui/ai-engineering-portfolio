@@ -33,6 +33,7 @@ page-data: ## Copy runs and the gold set into the page's data/ folder
 
 page-publish: page-data ## Copy the page into the website repo (then commit it there)
 	mkdir -p $(SITE_PAGE) && cp -r $(PAGE_DIR)/. $(SITE_PAGE)/
+	rm -f $(SITE_PAGE)/data/gold_set.json  # the page only reads meta.json and the runs
 	@echo "Copied to $(SITE_PAGE) — review and commit in the website repo"
 
 # ---- Docker: the whole stack ----------------------------------------------
