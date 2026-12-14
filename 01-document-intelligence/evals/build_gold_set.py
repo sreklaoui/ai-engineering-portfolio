@@ -1,7 +1,7 @@
 """Build the gold set from CUAD's official test split.
 
 Usage:
-    python scripts/build_gold_set.py path/to/CUAD/test.json
+    python evals/build_gold_set.py path/to/CUAD/test.json
 
 Selection (recorded in DECISIONS.md, D-002): contracts of at most MAX_CHARS characters, so one
 contract fits in one model call with room to spare, then a seeded random sample of SAMPLE_SIZE.

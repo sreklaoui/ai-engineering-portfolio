@@ -25,7 +25,7 @@ env: ## Create .env from .env.example (keeps an existing one)
 
 # ---- Project pages (published by .github/workflows/pages.yml on push to main) ----
 
-page-data: ## Refresh the page's local data/ from results/
+page-data: ## Refresh the page's local data/ from evals/runs/
 	cd $(P01) && python3 scripts/export_site_data.py site/data
 
 pages: ## Build exactly what GitHub Pages will publish, into _site/
@@ -82,9 +82,9 @@ lint: ## Ruff + import contracts for project 01
 	cd $(P01) && uv run ruff check src tests && uv run lint-imports
 
 # Batch evals run inside the API image, so they need Docker but not uv. The report lands in
-# $(P01)/results (owned by you, not root) and is copied to the page right after.
+# $(P01)/evals/runs (owned by you, not root) and is copied to the page right after.
 EVAL_RUN = $(COMPOSE) run --rm --build --no-deps --user $$(id -u):$$(id -g) \
-	-v $(CURDIR)/$(P01)/results:/app/results api-01 /app/.venv/bin/python -m contract_extraction
+	-v $(CURDIR)/$(P01)/evals/runs:/app/evals/runs api-01 /app/.venv/bin/python -m contract_extraction
 
 eval: env ## Keyword baseline over all 40 contracts, then refresh the page
 	$(EVAL_RUN)

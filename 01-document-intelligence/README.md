@@ -5,7 +5,7 @@ against the text and scored against lawyer labels.
 
 - **Page:** https://sreklaoui.github.io/ai-engineering-portfolio/01-document-intelligence/
 - **Live API:** https://contracts.rkhc.dev/api/status (live only while a key is set)
-- **Decisions:** [DECISIONS.md](DECISIONS.md) · **Evals:** [EVALS.md](EVALS.md)
+- **Evals:** [evals/](evals/) · **Decisions:** [DECISIONS.md](DECISIONS.md)
 
 ## Architecture
 
@@ -33,7 +33,7 @@ make eval                                         # keyword baseline over the 40
 make eval-llm                                     # gpt-oss-120b over the 40 (MODEL=... for another)
 ```
 
-Each run writes a report to `results/` and refreshes the page's data, where the AI tab compares
+Each run writes a report to `evals/runs/` and refreshes the page's data, where the AI tab compares
 it with the baseline. With uv installed, the same from this folder:
 
 ```bash
@@ -46,7 +46,7 @@ uv run uvicorn contract_extraction.asgi:app --port 8765   # local API
 
 Rebuild the gold set from CUAD: download `data.zip` from
 https://github.com/TheAtticusProject/cuad, unzip, then
-`uv run python scripts/build_gold_set.py path/to/test.json`.
+`uv run python evals/build_gold_set.py path/to/test.json`.
 
 ## Run the whole stack locally (Docker)
 
@@ -63,9 +63,9 @@ The CLI also reads `.env` from the monorepo root.
 ## The page
 
 `site/index.html` is the project's page. Locally it is served from the working copy, so an edit
-shows on reload. On every push to `main` that touches the page or `results/`,
-`.github/workflows/pages.yml` regenerates its data from `results/` and publishes it to GitHub
-Pages. To publish a new eval run, commit its report in `results/` and push.
+shows on reload. On every push to `main` that touches the page or `evals/runs/`,
+`.github/workflows/pages.yml` regenerates its data from `evals/runs/` and publishes it to GitHub
+Pages. To publish a new eval run, commit its report in `evals/runs/` and push.
 
 ## Deploy (Cloudflare Python Worker)
 

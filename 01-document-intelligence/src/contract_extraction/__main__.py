@@ -8,7 +8,7 @@ from .adapters.inbound.cli import run
 from .bootstrap import build_container
 
 PROJECT_DIR = Path(__file__).resolve().parents[2]
-RESULTS_DIR = PROJECT_DIR / "results"
+RESULTS_DIR = PROJECT_DIR / "evals" / "runs"
 
 
 def _load_dotenv(*paths: Path) -> None:

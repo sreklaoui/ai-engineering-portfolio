@@ -7,8 +7,12 @@ published from this repo by GitHub Pages under https://sreklaoui.github.io/ai-en
 | Command | What it does |
 |---------|--------------|
 | `make up` | the main site, the project pages and the APIs, locally on http://localhost:8000 |
-| `make eval` / `make eval-llm` | run an eval over a project's gold set; commit `results/` to publish it |
+| `make eval` / `make eval-llm` | run an eval over a project's gold set; commit `evals/runs/` to publish it |
 | `make pages` | build exactly what GitHub Pages will publish, into `_site/` |
+
+Every project is built around its eval: an answer key, a grader that is itself tested, a dumb
+baseline first, and every run kept. Each one has an `evals/` folder that starts with what is
+measured and why — for example [01's](01-document-intelligence/evals/).
 
 | # | Project | Folder | Status |
 |---|---------|--------|--------|

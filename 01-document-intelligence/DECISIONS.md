@@ -25,7 +25,7 @@ One entry per decision, written when it was taken. Each says what was rejected a
   several models, and with each contract fitting one model call.
 - **Options:** the full 510 contracts; a random 40 of all; a random 40 of short contracts.
 - **Decision:** test split only (102 contracts), drop the 17 over 80k chars (about 20k tokens),
-  seeded random sample of 40 (seed 7). `scripts/build_gold_set.py` rebuilds it exactly.
+  seeded random sample of 40 (seed 7). `evals/build_gold_set.py` rebuilds it exactly.
 - **Evidence:** median CUAD contract is 33k chars but the longest is 338k; one call per contract
   keeps cost per run around cents and removes chunking as a confound in the first comparison.
 - **Cost:** long contracts, where chunking and retrieval matter most, are not measured yet.
@@ -154,3 +154,17 @@ One entry per decision, written when it was taken. Each says what was rejected a
   links the website's stylesheet and nav by absolute path, which works because it is the same
   domain. The website keeps only the portfolio index, one card per project.
 - **Cost:** the page depends on the website's `/blog/blog.css`; a change there restyles it.
+
+## D-012 — The eval gets its own folder
+
+- **Date:** 2026-12-14
+- **Context:** the eval was spread over `EVALS.md`, `results/` and `scripts/build_gold_set.py`, with
+  the grader in `domain/`. All of it worked, but someone opening the repo couldn't see at a glance
+  that the project is built around an eval.
+- **Decision:** `evals/` holds what a reader looks for: `README.md` (what is measured and why, the
+  grader and the tests that pin it, every result, known limits), `runs/` (one report per run) and
+  `build_gold_set.py`. The grader stays in `domain/`, where the hexagon puts business rules, and
+  the gold set stays inside the package because the Worker reads it from there; the README links
+  both.
+- **Revisit when:** project 02 starts. Scoring and reporting will repeat across projects, and a
+  shared eval package at the repo root may then be worth it.

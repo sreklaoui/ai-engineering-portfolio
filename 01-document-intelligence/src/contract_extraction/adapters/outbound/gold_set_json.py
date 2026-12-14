@@ -1,4 +1,4 @@
-"""Gold set stored as one JSON file built from CUAD by ``scripts/build_gold_set.py``."""
+"""Gold set stored as one JSON file built from CUAD by ``evals/build_gold_set.py``."""
 
 from __future__ import annotations
 

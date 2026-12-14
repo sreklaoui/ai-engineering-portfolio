@@ -1,4 +1,4 @@
-"""Generate the page's data from results/: the run reports, a summary of the gold set and the gold set.
+"""Generate the page's data from evals/runs/: the run reports, a summary of the gold set and the gold set.
 
 Usage (the page reads only meta.json and runs/; scripts/build_pages.sh drops gold_set.json):
     python scripts/export_site_data.py site/data
@@ -22,7 +22,7 @@ def main(dest: Path) -> None:
     if runs_dest.exists():
         shutil.rmtree(runs_dest)
     runs_dest.mkdir(parents=True)
-    for path in (ROOT / "results").glob("*.json"):
+    for path in (ROOT / "evals" / "runs").glob("*.json"):
         shutil.copy2(path, runs_dest / path.name)
 
     gold = json.loads((ROOT / "src/contract_extraction/resources/gold_set_v1.json").read_text())

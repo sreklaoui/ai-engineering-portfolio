@@ -1,6 +1,6 @@
 #!/bin/sh
 # Build what GitHub Pages serves for this repo, under https://sreklaoui.github.io/ai-engineering-portfolio/
-# Used by .github/workflows/pages.yml and by `make pages`. Data is generated from results/, never committed twice.
+# Used by .github/workflows/pages.yml and by `make pages`. Data is generated from evals/runs/, never committed twice.
 #   sh scripts/build_pages.sh [out_dir]
 set -eu
 out="${1:-_site}"
